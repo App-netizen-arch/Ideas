@@ -1,0 +1,97 @@
+# 3C Cascading Risk Research Programme
+
+**Working title:** Coupled Energy–CCIS Risk (3C Cascading Risk)  
+**Repository:** https://github.com/App-netizen-arch/Ideas  
+**Status:** Research foundations and project scaffolding  
+**Primary implementation language:** Python
+
+## Research purpose
+
+This project investigates how energy-system disruption, climate-related physical infrastructure strain, and cyber/control-system unavailability can interact across interconnected infrastructure and industrial systems. The research asks when combined disturbances produce effects that are greater, longer-lasting, or more widely propagated than isolated disturbances, and which resilience measures reduce those effects.
+
+The project has three coordinated divisions:
+
+1. **Mathematical–Physics Research** — define the system, establish governing relations, analyse coupling, stability, thresholds, and recovery.
+2. **Computational Research** — implement the mathematical specification and reproducible experiments in Python only.
+3. **Physical Model Research** — build and study a small, isolated, low-voltage industrial-utility demonstrator, provisionally based on a water-pumping process.
+
+The three divisions share one system definition, parameter register, scenario catalogue, and validation plan. Their outputs must be compared; they are not independent projects.
+
+## Research questions
+
+- **RQ1 — Dependency:** Which physical, energy, and digital/control dependencies are relevant to the selected industrial system?
+- **RQ2 — Compound effects:** Under what conditions do combined disturbances produce effects beyond the corresponding isolated disturbances?
+- **RQ3 — Propagation:** How do degradation, thresholds, and feedback affect the extent and duration of service loss?
+- **RQ4 — Recovery:** How do reserve capacity, redundancy, repair constraints, and control availability affect restoration?
+- **RQ5 — Resilience:** Which feasible interventions measurably reduce service loss, propagation, or recovery time?
+- **RQ6 — Generalisation:** Which findings are specific to the demonstrator, and which can be supported by external industrial or infrastructure evidence?
+
+These are research questions, not conclusions. The project must allow results to contradict the initial expectations.
+
+## Research divisions
+
+| Order | Division | Main outputs |
+|---|---|---|
+| 01 | Mathematical–Physics | Definitions, assumptions, equations, proofs/derivations, stability and sensitivity analysis |
+| 02 | Computational — Python only | Tested package, numerical models, scenario runner, datasets, figures and reproducible experiments |
+| 03 | Physical Model | Safe laboratory demonstrator, calibrated measurements, experimental protocols and datasets |
+
+## Roadmap
+
+The programme uses eight phases. Each phase has division-specific deliverables and a formal evidence-based exit gate.
+
+| Phase | Focus |
+|---|---|
+| 0 | Foundations, literature review, scope and research specification |
+| 1 | System boundary, variables, units and baseline models |
+| 2 | Coupling mechanisms and dependency representation |
+| 3 | Dynamic behaviour, thresholds and cascading-risk analysis |
+| 4 | Recovery dynamics, asymmetry and resilience |
+| 5 | Industrial, economic and cross-border transmission |
+| 6 | Validation, uncertainty, sensitivity and robustness |
+| 7 | Synthesis, independent review and release |
+
+The detailed plan is in **docs/research-roadmap.md**. The division-specific plans are:
+- **docs/mathematical-physics-plan.md**
+- **docs/python-computational-plan.md**
+- **docs/physical-model-plan.md**
+
+## Scientific boundaries
+
+- Established physical laws and established mathematical methods are the default. New physical claims require independent derivation and evidence.
+- Energy, temperature, control availability, service, and recovery are distinct quantities. They must not be combined into an opaque score without explicit definitions and justification.
+- Cyber/control disruption is represented initially through abstract availability, observability, communication-delay, and benign fault-injection variables. The project does not test attacks against real systems.
+- Economic and cross-border effects are a later extension and must use sourced data and clearly identified assumptions.
+- A small laboratory prototype can validate selected local mechanisms. It cannot by itself validate global trade or financial-market predictions.
+- No phase is complete merely because a program executes, a diagram exists, or a prototype powers on.
+
+## Python environment
+
+The research implementation is Python-only. Documentation is written in Markdown and configuration is stored in standard project files.
+
+Recommended setup:
+
+1. Create a Python 3.11 or 3.12 virtual environment.
+2. Install the project in editable mode with **python -m pip install -e ".[dev]"**.
+3. Run the test suite with **python -m pytest**.
+
+The initial package is deliberately a scaffold. The scientific equations and simulation behaviour will be added only after their definitions and assumptions are approved in the relevant research phases.
+
+## Repository layout
+
+- **docs/** — roadmap, division plans, governance, validation and glossary.
+- **src/threec/** — Python research package.
+- **tests/** — automated tests.
+- **data/** — data policy and documented datasets; raw/private data are not committed by default.
+- **results/** — documented experiment outputs and figure conventions.
+- **.github/workflows/** — automated Python test workflow.
+
+## Research integrity
+
+All reported numerical results must identify the model version, parameter set, scenario, random seed where relevant, data source, and analysis procedure. Calibration and validation data must be kept separate where possible. Negative results, limitations, and failed assumptions must be retained in the research record.
+
+See **docs/research-governance.md** and **docs/validation-and-data-plan.md**.
+
+## Current status
+
+This repository establishes the programme and development scaffold. It does **not** claim that the coupled theory, simulation, or physical prototype has been completed or validated.

@@ -8,12 +8,14 @@
 | Electrical measurement | Direct DC voltage/current | Additional thermal equipment | Potentially many components |
 | Thermal behaviour | Pump/motor and water temperatures | Strong thermal relevance, more complex heat load | Process-specific |
 | Repeatability | Good potential with fixed geometry | Good after longer stabilisation | More operating states |
-| Safety/complexity | Manageable only with current-limited low voltage, water containment, supervision | More thermal hazards/components | Highest likely complexity |
+| Safety/complexity | Manageable only with current-limited low voltage, water containment, pressure-rated fittings and supervision | More thermal hazards/components | Highest likely complexity |
+| Cost exposure | Low-cost ADC/microcontroller and hobby sensors listed locally; calibrated pressure transmitter, pump revision, supply and fittings need quotations | Additional heat source/sink, exchanger and temperature/flow channels | Most hardware and integration costs; process-specific sourcing |
+| Parts availability | ADS1115, Pico 2, YF-S201 and generic DS18B20 probes appear in Pakistan retail listings; exact pump and industrial pressure transmitter are quote-dependent | Depends on exchanger and heat-load availability | Depends on selected process and instrumentation |
 | Attribution | Relatively clear for one pump | Heat-load and exchanger effects can confound | Multiple production steps confound |
 
 ## Selection rationale
 
-The pump loop permits separate measurement of electrical input, hydraulic output, and temperature. It establishes a transparent baseline before adding a controlled heat exchanger or multi-step production process.
+The pump loop permits separate measurement of electrical input, hydraulic output, and pump/water/ambient temperature. Local public listings suggest that a low-rate ADS1115/Pico measurement route may keep the small-electronics portion inexpensive; however, the calibrated differential-pressure transmitter, exact pump revision, current-limited supply, fittings and calibration standards dominate unresolved cost. See `phase-0-cost-and-availability-screen.md`. It establishes a transparent baseline before adding a controlled heat exchanger or multi-step production process.
 
 ## Provisional boundary
 

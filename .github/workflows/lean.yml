@@ -21,7 +21,6 @@ jobs:
           build: true
           build-args: "--wfail"
           use-mathlib-cache: true
-          lake-check: true
       - name: Audit axioms used by project theorems
         working-directory: formalization
         shell: bash

@@ -21,6 +21,11 @@ Included: rated low-voltage DC supply output; pump/motor; pressure measurement p
 
 Excluded: upstream mains distribution, grid dynamics, live OT, remote control networks, water treatment, industrial production, and economic/national infrastructure transmission.
 
+
+## Component datasheet screen
+
+A manufacturer-documented candidate (Davies, Craig EBP23, product code 9051) has been screened in `candidate-component-datasheet-review.md`. Its published voltage, current, flow, head, hose, temperature, and burst specifications are recorded there. The manufacturer's general EBP guidance recommends a 50% glycol/water coolant mixture, which conflicts with the current clean-water simplification until compatibility and fluid properties are confirmed. This candidate is therefore **not selected or approved**. No exact pump, supply, sensor, tubing, or fitting BOM is authorised.
+
 ## Safety hold point
 
 No numerical voltage, current, temperature, pressure, or flow limit is declared because no component models or manufacturer datasheets have been selected. Before assembly, record all ratings and use the strictest applicable manufacturer limit. Require an isolated current-limited low-voltage supply, suitable fuse/enclosure, secured tubing/reservoir, drip containment, water/electrical separation, strain relief, manual isolation, and competent supervision. Any upstream mains equipment must be certified and handled by a competent authorised person. Stop for leakage, overheating, unexpected current, unstable mounting, damaged insulation, or abnormal behaviour.

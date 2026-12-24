@@ -56,7 +56,7 @@ def test_invalid_time_service_and_equilibrium():
     with pytest.raises(ValueError): electrical_energy_j([0,0],[1,1])
     with pytest.raises(ValueError): cumulative_service_deficit_s([0,1],[1,1.1])
     with pytest.raises(ValueError): normalized_service(1,0)
-    with pytest.raises(ValueError): thermal_equilibrium_temperature_k(293,10,5,0)
+    with pytest.raises(ValueError): thermal_equilibrium_temperature_k(293,10,5,0,0.5)
 def test_dimension_identities():
     assert VOLTAGE*CURRENT==POWER
     assert PRESSURE*VOLUME_FLOW==POWER

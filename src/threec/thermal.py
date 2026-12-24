@@ -1,4 +1,4 @@
-"""First-order lumped thermal baseline and analytical benchmark."""
+"""First-order lumped thermal baseline; heat partition must be explicit and calibrated."""
 from __future__ import annotations
 from collections.abc import Sequence
 import numpy as np
@@ -16,7 +16,7 @@ def _times(time_s:Sequence[float])->np.ndarray:
     if t.ndim!=1 or t.size<2 or not np.all(np.isfinite(t)): raise ValueError("time_s must be a finite one-dimensional array of length >= 2")
     if np.any(np.diff(t)<=0): raise ValueError("time_s must be strictly increasing")
     return t
-def thermal_rate_k_s(temperature_k:float,ambient_temperature_k:float,electrical_power_w:float,hydraulic_power_w:float,thermal_capacitance_j_k:float,thermal_conductance_w_k:float,heat_partition:float=1.0)->float:
+def thermal_rate_k_s(temperature_k:float,ambient_temperature_k:float,electrical_power_w:float,hydraulic_power_w:float,thermal_capacitance_j_k:float,thermal_conductance_w_k:float,heat_partition:float)->float:
     temp=positive("temperature_k",temperature_k); ambient=positive("ambient_temperature_k",ambient_temperature_k)
     e,h,c,g,beta=_thermal_inputs(electrical_power_w,hydraulic_power_w,thermal_capacitance_j_k,thermal_conductance_w_k,heat_partition)
     return (beta*(e-h)-g*(temp-ambient))/c

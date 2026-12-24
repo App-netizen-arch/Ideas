@@ -74,7 +74,7 @@ The Darcy friction factor and fitting coefficients are sourced or measured, neve
 P_{loss}=P_e-P_h,\qquad \eta_{wire\to water}=\frac{P_h}{P_e}\quad(P_e>0).
 \]
 
-A consistent baseline requires 0 <= P_h <= P_e. An observed efficiency above one is an inconsistency to investigate (boundary, units, timing, calibration, or uncertainty), not a value to clip.
+A consistent quasi-steady baseline requires 0 <= P_h <= P_e. An observed efficiency above one is an inconsistency to investigate (boundary, units, timing, calibration, or uncertainty), not a value to clip. The residual P_loss is not a direct calorimetric measurement of heat. During startup, shutdown, or changing flow/speed, it can also contain rates of change of stored rotational, magnetic, and fluid energy, as well as unmeasured transfers. Treat it as an effective non-hydraulic residual only under a declared quasi-steady boundary or after adding the relevant storage terms.
 
 ### 3.4 Lumped thermal balance
 
@@ -84,7 +84,7 @@ C_{th}\frac{dT_p}{dt}
 \quad C_{th}>0,\quad G_{th}>0,\quad 0\le\beta\le1.
 \]
 
-This is a first-order approximation over a limited operating range. Parameters C_th, G_th, and beta need calibration. The model assumes one representative thermal node, measured ambient temperature, effective constant heat conductance, and approximately constant loss partition. Flow-dependent cooling, multiple thermal masses, radiation, changing properties, and sensor lag may require a richer model.
+This is a first-order approximation over a limited operating range. Parameters C_th, G_th, and beta need calibration. Beta is an empirical fraction of the non-hydraulic residual entering the selected thermal node; it is not assumed to be one and is not inferred from the energy difference alone. The model assumes one representative thermal node, measured ambient temperature, effective constant heat conductance, and approximately constant loss partition. Flow-dependent cooling, multiple thermal masses, radiation, changing properties, and sensor lag may require a richer model.
 
 For constant inputs:
 

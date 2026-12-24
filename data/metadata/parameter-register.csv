@@ -21,8 +21,8 @@ P-019,K_j,Minor-loss coefficient,1,to_source_or_identify,source or calibration,R
 P-020,T_w,Bulk-water absolute temperature,K,to_measure,DS18B20 probe assembly and reference thermometer,Use to document rho(T_w) or justify constant-density assumption
 P-021,pump_model,Provisional pump model,1,candidate,TOPSFLO TL-B10-C12-0905 manufacturer page,Not a purchased or finally approved component
 P-022,pressure_transducer,Provisional differential-pressure sensor,1,candidate,Honeywell FP5000 proposed 100 kPa wet/wet 0-5 V configuration,Line-pressure zero effect and maximum line pressure must be assessed
-P-023,daq_model,Provisional analog data-acquisition unit,1,candidate,MCC USB-1608FS-Plus SKU 6069-410-015,Single-ended inputs; check grounding and Linux/Python driver
+P-023,daq_model,Provisional analog data-acquisition unit,1,candidate,ADS1115 16-bit I2C module with Pico 2; MCC USB-1608FS-Plus optional,ADS1115 low-cost slow channel option; 5V sensor output needs designed divider/protection; MCC optional simultaneous-channel DAQ
 P-024,electrical_monitor,Provisional DC voltage/current/power monitor,1,candidate,Adafruit INA260 breakout product 4226,High-side non-isolated DC measurement; transient/protection review required
 P-025,flow_sensor,Provisional pulse flow sensor,1,candidate,YF-S201 exact vendor variant TBD,450 pulses/L nominal; calibrate gravimetrically; manufacturer/vendor accuracy differs
-P-026,temp_sensor,Provisional digital temperature sensor,1,candidate,Authentic Analog Devices DS18B20,Probe assembly/contact lag must be characterised
+P-026,temp_sensor,Provisional digital temperature sensor,1,candidate,Three DS18B20 probe assemblies (pump surface, ambient, bulk water),Verify authenticity; probe assembly/contact lag must be characterised
 P-027,digital_interface,Provisional digital sensor interface,1,candidate,Raspberry Pi Pico 2 running MicroPython,Use level translation for 5 V pulse output; record clock offsets

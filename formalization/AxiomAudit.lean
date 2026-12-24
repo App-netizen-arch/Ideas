@@ -14,6 +14,6 @@ import ThreeC
 #print axioms ThreeC.service_level_nonnegative
 #print axioms ThreeC.service_level_le_one
 #print axioms ThreeC.service_level_at_requirement
-#print axioms ThreeC.sampled_service_deficit_nonnegative
+#print axioms ThreeC.trapezoidal_service_deficit_nonnegative
 #print axioms ThreeC.thermal_rhs_zero_at_equilibrium
 #print axioms ThreeC.monitor_only_telemetry_does_not_change_service

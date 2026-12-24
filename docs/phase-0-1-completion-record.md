@@ -10,7 +10,7 @@ The mathematical specification and Python baseline are implemented. The prototyp
 
 ### Explicit non-completions
 - No hardware was purchased, assembled, or energised.
-- The candidate BOM is not supplier-frozen: startup current, pump connection drawing, FP5000 order configuration/line-pressure effects, ADS1115 divider/protection and grounding, flow-sensor variant and all wetted fittings need confirmation. The cost screen is a partial component listing, not a total-system budget or supplier quotation.
+- The candidate BOM is not supplier-frozen: startup current, pump connection drawing, Setra Model 230 availability/quote and pressure-line installation, 17-4 PH/Viton media compatibility, ADS1115 divider/protection and grounding, flow-sensor variant and all wetted fittings need confirmation. The Setra listing is USD 1,181.30 and backorder in the source screen; the cost screen is a partial listing arithmetic, not a delivered Pakistan quote or total-system budget.
 - No site-specific numerical safe operating envelope is approved by a competent supervisor.
 - No instrument calibration was performed.
 - No measured baseline dataset exists.

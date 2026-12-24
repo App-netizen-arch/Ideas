@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Build and audit Lean formalization
+      - name: Build and check Lean formalization
         uses: leanprover/lean-action@v1
         with:
           lake-package-directory: formalization
@@ -22,5 +22,37 @@ jobs:
           build-args: "--wfail"
           use-mathlib-cache: true
           lake-check: true
-          axiom-audit: true
-          axiom-audit-root: ThreeC
+      - name: Audit axioms used by project theorems
+        working-directory: formalization
+        shell: bash
+        run: |
+          set -euo pipefail
+          if grep -nE '\\bsorry\\b|\\badmit\\b' ThreeC.lean; then
+            echo "Forbidden proof placeholder found."
+            exit 1
+          fi
+          lake env lean AxiomAudit.lean | tee axiom-audit.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          lines = Path("axiom-audit.log").read_text().splitlines()
+          failures = []
+          audited = 0
+          for line in lines:
+              if "depends on axioms:" not in line:
+                  continue
+              audited += 1
+              payload = line.split("depends on axioms:", 1)[1].strip()
+              names = re.findall(r"[A-Za-z_][A-Za-z0-9_.']*", payload)
+              unexpected = [name for name in names if name not in allowed]
+              if unexpected:
+                  failures.append((line, unexpected))
+          if audited == 0:
+              raise SystemExit("No theorem axiom reports were produced.")
+          if failures:
+              for line, unexpected in failures:
+                  print(f"Unexpected axioms {unexpected}: {line}")
+              raise SystemExit(1)
+          print(f"Audited {audited} theorem declarations; only the standard allowed axioms occur.")
+          PY

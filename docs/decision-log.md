@@ -98,3 +98,12 @@ No numerical safety envelope, hardware approval, assembly, or energising until e
 - **Evidence:** Python workflow run 51549026710 passed 15 tests on Python 3.11 and 3.12. Lean workflow run 51549026698 passed Lean 4.37.1 `lake build --wfail` and audited all 17 theorem declarations; only standard Lean axioms were reported.
 - **Decision:** Mark mathematical/software verification as passed at the tested revision. Do not equate it with physical validation or safety approval.
 - **Open gate:** supplier-frozen parts list, competent supervisor/site risk approval, assembly, sensor calibration, and repeated measured baseline remain incomplete. Phase 2 remains not started under the integrated roadmap gate.
+
+
+### D-015 — Differential-pressure instrument comparison correction
+
+- **Date:** 2026-12-24
+- **Correction:** The Honeywell FP5000 is capable of wet/wet differential pressure. Manufacturer datasheet 008927 Issue 4 explicitly lists differential ranges and the NDW differential wet/wet type. The previously added statement that the FP5000 does not support wet/wet differential measurement was incorrect and has been withdrawn.
+- **Comparison:** Retain Setra Model 230, MPN 2301010PD2F2DB, as the preferred quotation candidate because its stated line-pressure zero effect is substantially smaller; retain Honeywell FP5000 configuration NDW1KF,1AK,2AN,5A,6M,7BA as a valid alternative subject to common-mode-pressure characterization.
+- **Evidence:** docs/pressure-transducer-candidate-review.md; Setra SSP-230 Rev. K; Honeywell 008927 Issue 4; RS and Instrumart public price listings.
+- **Status:** No sensor purchased, installed, or calibrated. Supplier confirmation and site-specific safety review remain mandatory.

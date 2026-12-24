@@ -4,16 +4,17 @@
 The scoping review, candidate gap, hypotheses, terminology, system boundary, and demonstrator comparison are documented. The preliminary desk-based hazard register is in phase-0-preliminary-risk-assessment.md. The research/documentary and concept-risk package is complete. Laboratory-specific approval remains impossible until actual components and site context are known.
 
 ### Phase 1
-The mathematical specification and Python baseline are implemented. The prototype engineering specification and calibration plan are in phase-1-prototype-engineering-specification.md. These define required channels, selection evidence, calibration checks, baseline records, and thermal parameter-identification requirements. They are design requirements, not fabricated component selections or calibration certificates.
+The mathematical specification and Python baseline are implemented. The prototype engineering specification and calibration plan are in phase-1-prototype-engineering-specification.md. A candidate instrumentation architecture and preliminary BOM are now recorded in phase-1-candidate-instrumentation-and-bom.md. The pump candidate is water-compatible by manufacturer specification; the instrument candidates have identified ranges/interfaces and explicit known limitations. They remain desk-screened candidates, not procurement approvals or calibration certificates.
 
 The Lean CI now runs a warning-as-error Lake build and an explicit audit of the project theorem declarations. Earlier runs exposed real-number division, service-bound proof, Mathlib import, namespace, and axiom-audit-path errors. These have been corrected in source; the latest commit still requires its own successful build and audit before formal verification is declared. The thermal heat-partition parameter is now mandatory at the public Python API so an uncalibrated default is not mistaken for evidence.
 
 ### Explicit non-completions
 - No hardware was purchased, assembled, or energised.
-- No manufacturer-specific BOM or numerical operating envelope is approved.
+- The candidate BOM is not supplier-frozen: startup current, pump connection drawing, FP5000 order configuration/line-pressure effects, DAQ electrical grounding, flow-sensor variant and all wetted fittings need confirmation.
+- No site-specific numerical safe operating envelope is approved by a competent supervisor.
 - No instrument calibration was performed.
 - No measured baseline dataset exists.
 - No physical validation claim is made.
 
 ### Exit decision
-Phase 0 is complete at the research/documentary and preliminary desk-risk level; laboratory-specific approval remains outstanding. A manufacturer candidate was screened, but its recommended fluid compatibility conflicts with the clean-water simplification, so no pump is selected. Phase 1 is complete at the mathematical/software/design-specification level; its integrated physical exit gate remains open. Phase 2 must not begin until the agreed gate is explicitly revised or physical evidence is obtained.
+Phase 0 is complete at the literature, scope, hypothesis, demonstrator-comparison and preliminary desk-risk documentation level. The TOPSFLO TL-B10-C12-0905 is the preferred water-compatible pump candidate, but final component selection and laboratory-specific approval remain outstanding. Phase 1's mathematical specification and Python baseline are implemented; the candidate measurement architecture is documented. The Lean build/axiom audit and supplier/supervisor approval still gate closure. The integrated Phase 0–1 exit gate is not passed, so Phase 2 remains not started.

@@ -14,9 +14,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Build Lean formalization
+      - name: Build and audit Lean formalization
         uses: leanprover/lean-action@v1
         with:
           lake-package-directory: formalization
+          build: true
           build-args: "--wfail"
           use-mathlib-cache: true
+          lake-check: true
+          axiom-audit: true
+          axiom-audit-root: ThreeC

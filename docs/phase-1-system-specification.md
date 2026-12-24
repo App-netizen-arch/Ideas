@@ -23,7 +23,7 @@ If a manually operated pump continues to run while a logger is unavailable, tele
 | g | Gravitational acceleration | m/s^2; declared 9.80665 |
 | P_h=Q Δp_p=rho g Q H_p | Useful hydraulic output power | W |
 | P_loss=P_e-P_h | Non-hydraulic power difference across chosen boundary | W |
-| T_p, T_a | Pump/motor thermal-node and ambient absolute temperatures | K internally |
+| T_p, T_a, T_w | Pump/motor thermal-node, ambient, and bulk-water absolute temperatures | K internally |
 | C_th | Effective lumped thermal capacitance | J/K |
 | G_th | Effective thermal conductance to ambient | W/K |
 | beta | Fraction of P_loss entering selected thermal node | dimensionless, [0,1] |
@@ -34,7 +34,7 @@ If a manually operated pump continues to run while a logger is unavailable, tele
 | S=min(Q/Q_req,1) | Normalized service; raw Q is retained | [0,1] |
 | L_s=integral(1-S)dt | Cumulative service deficit | s |
 
-Temperature is stored internally in kelvin: T_K=T_C+273.15. Temperature differences have the same numeric magnitude in kelvin and Celsius.
+Temperature is stored internally in kelvin: T_K=T_C+273.15. Temperature differences have the same numeric magnitude in kelvin and Celsius. Measure T_w to document the fluid state used for the density value rho(T_w); the baseline may use a constant reference density only when the measured temperature variation justifies that approximation. T_w is not an additional thermal state in the candidate one-node pump-surface model.
 
 ## 3. Baseline equations
 
@@ -115,7 +115,7 @@ The physical service path is operational only when all required series-path comp
 - Clean water; constant reference density in the simplest baseline.
 - Stable nominal DC supply and pump configuration.
 - No imposed disturbance in the baseline.
-- Ambient temperature measured near the apparatus.
+- Ambient temperature measured near the apparatus; bulk-water temperature T_w measured at a documented point for density/provenance checks.
 - Flow, pressure, voltage, current, and temperature synchronized to one clock or documented time alignment.
 - Baseline starts after a declared settling criterion.
 - No failure rates or climate-event probabilities inferred from short lab runs.
@@ -135,7 +135,11 @@ The physical service path is operational only when all required series-path comp
 
 No pump curve, component rating, density correction, thermal parameter, friction factor, or fitting coefficient is fabricated. Record the exact datasheet/source revision. Identify C_th, G_th, and beta from designated calibration runs. Keep separate runs for later held-out evaluation. If the data cannot identify parameters separately, report non-identifiability.
 
-## 8. Phase 1 completion boundary
+## 8. Candidate instrumentation design
+
+The candidate channels, DAQ, microcontroller interface, sensor options, and provisional bill of materials are recorded in `phase-1-candidate-instrumentation-and-bom.md`. It is a desk-reviewed candidate architecture only; exact supplier configuration, fitting compatibility, grounding, signal levels and site-specific safety approval remain hold points.
+
+## 9. Phase 1 completion boundary
 
 **Complete:** system boundary; variable/unit register; baseline electrical, hydraulic, loss, thermal, service, and telemetry definitions; dimensional and limiting-case specification; Python and Lean specification.
 

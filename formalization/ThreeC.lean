@@ -10,6 +10,8 @@ of the Phase 1 definitions. They do not prove that a lumped thermal model
 matches a physical apparatus; that requires calibration and measurements.
 -/
 
+namespace ThreeC
+
 noncomputable section
 
 /-- SI base-dimension exponents: mass, length, time, temperature, current. -/
@@ -182,3 +184,5 @@ theorem monitor_only_telemetry_does_not_change_service
   rfl
 
 end
+
+end ThreeC

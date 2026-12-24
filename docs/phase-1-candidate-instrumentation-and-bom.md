@@ -23,7 +23,7 @@ Pump outlet (+) ----+                     |
                     |                     +--- USB serial ---> Linux/Python logger
              Setra Model 230                |
               wet/wet DP                   +--- I2C: ADS1115
-                    | 0.05–5.05 V          +--- I2C: INA260
+                    | 0–5 V nominal (verify endpoints) +--- I2C: INA260
 Pump inlet (-) -----+                     +--- 1-Wire: 3 x DS18B20
                     |                     +--- pulse input: YF-S201
              reviewed divider                    through 5V-to-3.3V
@@ -90,7 +90,7 @@ Each stored record must contain UTC time, monotonic device time, run ID, channel
 
 ## 6. Cost observations and procurement implications
 
-Public price observations and a partial small-electronics subtotal are recorded in phase-0-cost-and-availability-screen.md. At the review date, the ADS1115 module was listed by Pakistani retailers at PKR 700–940, YF-S201 at PKR 625–769, DS18B20 probe assemblies at PKR 280–350 each, and Pico 2 at approximately PKR 2,100–2,580. Adafruit lists the INA260 breakout at USD 9.95. The optional MCC USB-1608FS-Plus was listed at USD 471 before import costs.
+Public price observations and a partial small-electronics subtotal are recorded in phase-0-cost-and-availability-screen.md. At the review date, the ADS1115 module was listed by Pakistani retailers at PKR 700–940, YF-S201 at PKR 625–769, DS18B20 waterproof probe assemblies at PKR 280–300 each, and Pico 2 at approximately PKR 2,100–2,580. Adafruit lists the INA260 breakout at USD 9.95. The optional MCC USB-1608FS-Plus was listed at USD 471 before import costs.
 
 The Setra Model 230 candidate is a major cost item: foreign public listing observations are USD 1,181.30–1,325.72 for MPN 2301010PD2F2DB, corresponding arithmetically to about PKR 326,629–366,562 at the NBP benchmark before landed costs. The RS listing is backorder; local availability is unknown. No public price was verified for the Honeywell FP5000 alternate. Do not present the small-electronics subtotal as the complete apparatus budget.
 

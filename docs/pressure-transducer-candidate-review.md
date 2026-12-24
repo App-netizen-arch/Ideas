@@ -1,88 +1,115 @@
-# Pressure Measurement — Candidate Review and Selection Basis
+# Pressure Measurement — Candidate Review and Comparative Selection
 
 **Review date:** 24 December 2026  
-**Status:** engineering candidate assessment for supplier quotation. No transmitter has been purchased, installed, or calibrated.
+**Status:** desk-based engineering comparison for supplier quotation. No transmitter has been purchased, installed, pressurised, or calibrated.
 
-## 1. Measurement requirement
+## 1. Measurement requirement and range screen
 
-The pump hydraulic output requires the total-pressure rise across the pump, not a single outlet gauge-pressure reading. The pressure instrument must accept liquid at both ports (wet/wet differential), tolerate the line/common-mode pressure, have a differential span that covers the pump's maximum head with margin, and provide a calibrated signal that can be time-aligned with flow and DC electrical power.
+The pump hydraulic output requires the total-pressure rise across the pump, not a single outlet gauge-pressure reading. The pressure instrument must accept liquid at both ports (wet/wet differential), tolerate the common-mode line pressure, cover the pump's operating differential range with margin, and provide a signal that can be synchronized with flow and DC electrical power.
 
-The TOPSFLO TL-B10-C12-0905 candidate lists a maximum static head of 5 m. At a reference water density of 1,000 kg/m³ and g = 9.80665 m/s² this corresponds to approximately 49.0 kPa or 7.11 psi. This is a range-screen calculation only; it does not imply that the pump delivers 5 m head at its maximum 9 L/min flow. Actual operation is determined by the pump and system curves.
+The preferred pump candidate, TOPSFLO TL-B10-C12-0905, lists a maximum static head of 5 m. At reference water density 1,000 kg/m³ and g = 9.80665 m/s² this is approximately 49.0 kPa or 7.11 psi. This is only a range-screen calculation: it does not mean the pump delivers 5 m head at 9 L/min. The actual operating point is determined by pump and system curves.
 
-## 2. Preferred differential-pressure candidate — Setra Model 230
+## 2. Preferred quotation candidate — Setra Model 230
 
-**Candidate order code:** 2301010PD2F2DB  
-**Description:** Model 230; unidirectional 0–10 psid; 1/4-18 NPT female ports; 0.05–5.05 VDC output; Viton bleed-screw seals. This code is independently present in a current RS product listing. The controlled supplier order acknowledgement must still confirm the code and production revision.
+**Candidate MPN:** 2301010PD2F2DB  
+**Listing:** RS stock number 74957988. The RS listing describes the item as a Model 230, 10D, 5 V, Viton configuration and displayed USD 1,181.30, out of stock/backorder at the time of review. The controlled manufacturer/supplier order confirmation must still verify the exact configuration and production revision.
 
-| Property | Published specification |
+| Property | Manufacturer/listing information |
 |---|---:|
-| Measurement type | True wet/wet differential pressure; single diaphragm |
-| Differential range | 0–10 psid = 0–68.95 kPa |
-| Accuracy at constant temperature | ±0.25% full scale |
+| Measurement type | True wet-to-wet differential pressure; single diaphragm |
+| Differential span | 0–10 psid = 68.95 kPa |
+| Pump head screen | 7.11 psi at 5 m water head; nominal span margin 2.89 psi (19.9 kPa) |
+| Accuracy at constant temperature | ±0.25% FS (RSS) |
 | Response time | 30–50 ms |
 | Maximum line pressure | 350 psig |
-| Proof pressure for 0–10 psid unidirectional range | High side 100 psi; low side 25 psi |
-| Line-pressure effect | Zero shift ±0.004% FS per psig |
+| Proof pressure, 0–10 psid unidirectional | High side 100 psi; low side 25 psi |
+| Line-pressure effect on zero | ±0.004% FS per psig |
 | Operating temperature | −18 to +80 °C |
 | Compensated temperature | −1 to +65 °C |
-| Thermal effect | Zero and span shift each 1.8% FS per 50 °C |
+| Thermal zero/span shift | 1.8% FS per 50 °C |
 | Wetted sensor material | 17-4 PH stainless steel |
 | Seal material | Viton standard |
 | Process ports | 1/4-18 NPT female |
-| Voltage output | 0.05–5.05 VDC |
-| Supply for 0–5 V output | 9–30 VDC |
+| Voltage output | 5 V class; confirm the exact zero/span endpoints for MPN 2301010PD2F2DB on the controlled datasheet |
+| Voltage-output supply | 9–30 VDC |
 | Output impedance | 100 Ω |
 | Manifold option | Optional 3- or 5-valve brass manifold |
 
-The 0–10 psid span is above the reference maximum-head calculation of about 7.11 psi, with approximately 2.89 psi (19.9 kPa) of nominal headroom. The unidirectional output matches the expected outlet-minus-inlet pressure orientation. The published proof pressures are overload ratings, not operating setpoints. The maximum line-pressure specification is distinct from the differential full-scale range. Neither rating authorises an apparatus operating envelope: all tubing, fittings, valves, and the pump itself must be separately rated and the actual static pressure confirmed.
+At 10 psid full scale, ±0.25% FS is ±0.025 psi, approximately ±172 Pa, at constant temperature. At a 50 psig common-mode line pressure, the stated zero shift is ±0.2% FS (about ±138 Pa). The actual line-pressure correction must use the measured common-mode pressure and the exact delivered sensor's calibration.
 
-The manufacturer states that the instrument is intended for gas or liquid media compatible with 17-4 PH stainless steel and Viton. Compatibility with the exact water chemistry, cleaning agents, and any additives must be confirmed. Avoid additives until that review is complete.
+The 350 psig maximum line-pressure value is not a differential-pressure working setpoint. The high-side and low-side proof-pressure ratings are separate overload ratings and are not continuous working-pressure permissions. The manifold and isolation/equalization arrangement must follow the supplied installation instructions. Tubing, adapters, valves and pump connections need their own pressure ratings.
 
-### Accuracy and uncertainty implications
+The manufacturer specifies pressure media compatible with 17-4 PH stainless steel and Viton seals. Confirm the exact water chemistry and any cleaning agents/additives before procurement. Avoid additives pending that confirmation.
 
-At 10 psid full scale, ±0.25% FS corresponds to ±0.025 psi (about ±172 Pa) at constant temperature. This is only one term in the uncertainty budget. Thermal zero/span effects, common-mode line-pressure effects, calibration reference uncertainty, wiring, ADC divider tolerances, ADC reference/gain error, sensor mounting, and timing all contribute. Calibration is mandatory before interpreting measured hydraulic power.
+## 3. Valid alternative — Honeywell FP5000, 100 kPa wet/wet configuration
 
-The maximum line pressure is 350 psig, but this does not remove the need for a pressure-rated isolation/equalization arrangement. The datasheet recommends isolating valves in both lines and an equalizing/shunt valve for high-line-pressure installations. The exact manifold and piping arrangement must be designed from the supplied installation instructions and reviewed before use.
+**Configuration under review:** `NDW1KF,1AK,2AN,5A,6M,7BA`.
 
-## 3. ADC interface
+This configuration **is** a valid differential wet/wet FP5000 configuration in Honeywell datasheet 008927, Issue 4. The earlier claim that the FP5000 family does not support wet/wet differential pressure was incorrect and is withdrawn.
 
-The Model 230 voltage output can reach 5.05 V, which must **not** be connected directly to a 3.3 V Pico or 3.3 V-powered ADS1115 input.
+The manufacturer's nomenclature table decodes it as follows:
 
-A divider with 6.2 kΩ upper and 10 kΩ lower resistors would scale 5.05 V to about 3.12 V in normal operation. This is a calculation example, not an approved circuit. The final interface needs tolerance analysis, series/input protection, a suitable clamp strategy, and proof that normal and fault conditions stay within the ADS1115 absolute maximum ratings. Use the ADS1115 at 3.3 V with a PGA range that covers the scaled signal. Measure the divider and ADC gain/offset during calibration. If a safe interface cannot be verified, choose an isolated industrial DAQ interface instead.
+| Code | Meaning |
+|---|---|
+| NDW | Differential, wet/wet |
+| 1 | High accuracy, 0.10% FSS |
+| KF | 100 kPa range |
+| 1AK | 0–60 °C temperature compensation |
+| 2AN | 0–5 VDC output |
+| 5A | 1/4-18 NPT female pressure port |
+| 6M | DIN Form A, 4-pin electrical connection |
+| 7BA | Standard wiring |
 
-## 4. Alternatives and rejected assumptions
+Relevant manufacturer specifications for this configuration:
+- Differential operating ranges are offered from 0.36 psi to 1,000 psi.
+- The 100 kPa span is approximately 14.50 psi.
+- High-accuracy baseline specification is 0.10% FSS (about 100 Pa for a 100 kPa span).
+- For the 0–60 °C compensation option, the high-accuracy thermal-effects error band is less than ±0.5% FSS.
+- For operating ranges below 15 psi, maximum allowed common-mode line pressure is 50 psi and the line-pressure effect on zero is ±1% FSS (about 1 kPa for a 100 kPa span).
+- The 0–5 V output option requires 9–28 VDC and draws less than 6 mA; frequency response is 3,500 Hz.
+- The DIN Form A connector is IP65; the selected 1/4-18 NPT port and wiring must be checked against the controlled order acknowledgement.
 
-### Honeywell FP5000 — not suitable as specified in the previous BOM entry
+The FP5000 has a smaller published baseline accuracy figure than the Setra at constant temperature, but its published common-mode zero effect is materially larger for the sub-15 psi range class. At 50 psi line pressure, Setra's stated effect is about 138 Pa for its 10 psid span, compared with up to about 1 kPa for the FP5000's 100 kPa span under its stated line-pressure specification. This comparison is a datasheet screen, not measured performance. Both instruments need traceable calibration and an uncertainty budget including temperature, line pressure, ADC, wiring, mounting and timing.
 
-The earlier candidate line called the FP5000 a wet/wet differential transmitter and assigned it a NDW1KF,... order code, a 50 psi common-mode rating, and a ±1% FS line-pressure zero effect. The manufacturer's FP5000 datasheet does not support those statements. It describes gage, absolute, vacuum, barometric, and compound pressure types; it does not document the assumed wet/wet differential configuration. The published 100 kPa range code is KF, but that does not make the FP5000 a differential-pressure sensor. **The FP5000 configuration is therefore removed from this project's differential measurement design.**
+## 4. Selection rationale and status
 
-### DWS wet/wet differential transmitter — lower-cost quote alternative only
+Setra Model 230 is retained as the **preferred quotation candidate** because it offers a true single-diaphragm wet/wet measurement, a 10 psid span that screens above the pump's 7.11 psi maximum-head figure, and a substantially smaller stated line-pressure-induced zero effect. Its cost and backorder status are material disadvantages.
 
-A separate DWS product listing describes a wet/wet transmitter with 316L wetted parts, a 0–100 kPa option, 0–5 V output, 11–28 VDC excitation, and stated 0.5% FS accuracy for the 0–100 kPa class. The listing is not enough to establish the original equipment manufacturer, revision, local price, calibration traceability, or supplier support. It may be requested as a budgetary alternative, but it is not selected unless a controlled datasheet and supplier confirmation are received.
+Honeywell FP5000 in the stated NDW configuration remains a **valid technical alternative**, not a rejected or unsupported product. Its higher 100 kPa span and strong nominal accuracy may be useful if the system's common-mode pressure can be held low and its zero shift characterized. The preferred choice cannot be frozen until both exact configurations, media compatibility, supplier availability, calibration documentation, and landed cost are compared.
 
-## 5. Price and availability screen
+## 5. ADS1115/Pico interface
 
-RS lists the exact candidate order code 2301010PD2F2DB at USD 1,181.30 and marks it out of stock / backorder at the time of the desk screen. Using the NBP 24 December 2026 TT selling benchmark of PKR 276.50/USD gives an arithmetic conversion of approximately **PKR 326,629** before freight, duties, taxes, bank/card spread, and local distributor margin. This is a public foreign listing, not a Pakistan quotation or guaranteed price.
+Neither sensor's analog output may be connected directly to a 3.3 V Pico GPIO or a 3.3 V-powered ADS1115 input if it can exceed the ADC supply rail.
 
-The DP instrument is therefore the largest known cost uncertainty. A lower-cost alternate should only replace it after technical equivalence, pressure ratings, fluid compatibility, line-pressure effects, response time, accuracy, and calibration capability are verified.
+For the Setra 5 V output class, a 6.2 kΩ upper / 10 kΩ lower divider would scale 5.05 V to approximately 3.12 V. For the FP5000 0–5 V output, the same nominal ratio gives approximately 3.09 V at 5 V. These are arithmetic examples, not approved protection circuits. The final interface needs resistor-tolerance analysis, input/series protection, a clamp strategy, absolute-maximum verification under normal and fault conditions, and calibration of the complete sensor-divider-ADC chain. If a safe interface cannot be verified, use an appropriately rated isolated DAQ/interface.
 
-## 6. Procurement/commissioning hold points
+## 6. Price and procurement screen
 
-1. Obtain a written quote and current controlled datasheet for exact code 2301010PD2F2DB; confirm production status, output version, seal materials, calibration certificate availability, and delivery to Pakistan.
-2. Confirm exact pump maximum head, expected line/common-mode pressure, pump ports, and static pressure before choosing connection hardware.
-3. Select pressure-rated tubing, adapters, shutoff valves, and equalization arrangement from their actual datasheets. Do not use the sensor's proof pressure as a system working pressure.
-4. Verify water/additive compatibility with 17-4 PH and Viton.
-5. Review the 0.05–5.05 V output interface and protect the ADS1115/Pico from overvoltage and wiring faults.
-6. Perform ascending/descending traceable pressure calibration, zero checks at relevant line pressure, and pre/post-run drift checks.
-7. Record pressure uncertainty and sample timestamps. Do not infer total-pressure rise from static taps unless elevation and velocity corrections are included.
+- RS lists MPN 2301010PD2F2DB at USD 1,181.30 and marks it out of stock/backorder.
+- Instrumart's part-number listing shows USD 1,325.72 for the same MPN family configuration.
+- At the NBP 24 December 2026 TT selling benchmark of PKR 276.50/USD, this corresponds to approximately PKR 326,629–366,562 before freight, taxes, duties, bank/card spread, and local distributor margin.
+- No public price was verified for the exact FP5000 configuration; request a written quote.
 
-**Decision:** Setra Model 230, 0–10 psid unidirectional, is the preferred desk-screened differential-pressure candidate for quotation. This is not a final procurement selection or an approval to pressurise the test loop.
+These are foreign public listing observations, not Pakistan quotations, guaranteed availability, or delivered prices.
+
+## 7. Procurement and commissioning hold points
+
+1. Obtain controlled current datasheets and written quotes for both exact configurations; confirm production revision, output zero/span, seal/material options, supply requirements, calibration certificate and delivery to Pakistan.
+2. Confirm pump maximum head, expected common-mode pressure, pump port drawing and static pressure before designing pressure connections.
+3. Select pressure-rated tubing, adapters, valves and equalization arrangement from actual component datasheets. Never use proof or burst pressure as a working pressure.
+4. Confirm water/additive compatibility with 17-4 PH/Viton and FP5000's 316L/Hastelloy C276 wetted construction.
+5. Complete and review the 5 V-to-3.3 V input-scaling/protection circuit.
+6. Perform traceable ascending/descending pressure calibration, zero checks at relevant common-mode pressure, and pre/post-run drift checks.
+7. Record pressure uncertainty, common-mode pressure and sample timestamps. Correct for elevation and velocity differences before treating static pressure differential as total-pressure rise.
+
+**Decision:** Setra Model 230 is preferred for quotation; Honeywell FP5000 `NDW1KF,1AK,2AN,5A,6M,7BA` remains a valid alternative. Neither is purchased, approved for pressurisation, or calibrated.
 
 ## References
 
-- [Setra Model 230 manufacturer product page](https://www.setra.com/product/pressure/model-230)
+- [Setra Model 230 manufacturer product page](https://www.setra.com/product/model-230)
 - [Setra Model 230 manufacturer datasheet, SSP-230 Rev. K](https://www.setra.com/hubfs/Product_Data_Sheets/Setra_Model_230_Data_Sheet.pdf)
-- [RS product listing for MPN 2301010PD2F2DB](https://us.rs-online.com/product/setra-systems-inc-/2301010pd2f2db/74957988/)
-- [Alternative DWS wet/wet data sheet listing](https://www.markazbargh.com/wp-content/uploads/2024/06/DWS.pdf)
-- [Honeywell FP5000 official datasheet](https://automation.honeywell.com/content/dam/honeywell-edam/sps/common/en-us/industries/infrastructure/oil-and-gas/documents/sps-siot-tm-fp5000.pdf)
+- [Setra Model 230 ordering guide](https://www.hvacquick.com/catalog_files/Setra_Model_230_Catalog.pdf)
+- [RS listing for MPN 2301010PD2F2DB](https://us.rs-online.com/product/setra-systems-inc-/2301010pd2f2db/74957988/)
+- [Instrumart Setra 230 part-number listing](https://www.instrumart.com/products/all-part-numbers/35196)
+- [Honeywell FP5000 manufacturer datasheet, 008927 Issue 4](https://prod-edam.honeywell.com/content/dam/honeywell-edam/sps/siot/en-gb/products/test-and-measurement-products/pressure-transducers/general-process/fp5000/documents/sps-siot-t-m-fp5000-pressure-datasheet-008927-1-en-ciid-177979.pdf)
 - [NBP FX rate sheet, 24 December 2026](https://www.nbp.com.pk/RateSheetFiles/NBP-RateSheet-24-12-2026.pdf)

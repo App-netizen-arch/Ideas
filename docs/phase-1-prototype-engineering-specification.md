@@ -26,7 +26,7 @@ No make/model is selected until availability, datasheets, and supervisor review.
 | Item | Required selection evidence |
 |---|---|
 | DC supply | Certified isolated commercial unit; rating compatible with pump; protection/current limiting within published specification |
-| Pump/motor | Manufacturer DC rating, pump curve, allowable duty, fluid compatibility, temperature/pressure limits, installation orientation |
+| Pump/motor | Preferred candidate: TOPSFLO TL-B10-C12-0905 (12 V DC, 1.38 A rated, 9 L/min maximum flow, 5 m maximum head; manufacturer states pure-water medium). Obtain controlled datasheet and written confirmation of startup current, allowable continuous pressure, wiring/protection, ports, fluid compatibility, and exact curve/revision before procurement. The pump is not self-priming and dry running is prohibited. |
 | Tubing/fittings | Water compatibility; documented internal diameter and pressure rating |
 | Reservoir/containment | Stable compatible vessel with suitable capacity/freeboard and spill containment |
 | Flow instrument | Range covers expected flow; accuracy/resolution and reference calibration method documented |

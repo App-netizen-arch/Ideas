@@ -20,18 +20,18 @@ def thermal_rate_k_s(temperature_k:float,ambient_temperature_k:float,electrical_
     temp=positive("temperature_k",temperature_k); ambient=positive("ambient_temperature_k",ambient_temperature_k)
     e,h,c,g,beta=_thermal_inputs(electrical_power_w,hydraulic_power_w,thermal_capacitance_j_k,thermal_conductance_w_k,heat_partition)
     return (beta*(e-h)-g*(temp-ambient))/c
-def thermal_equilibrium_temperature_k(ambient_temperature_k:float,electrical_power_w:float,hydraulic_power_w:float,thermal_conductance_w_k:float,heat_partition:float=1.0)->float:
+def thermal_equilibrium_temperature_k(ambient_temperature_k:float,electrical_power_w:float,hydraulic_power_w:float,thermal_conductance_w_k:float,heat_partition:float)->float:
     ambient=positive("ambient_temperature_k",ambient_temperature_k); e,h,_,g,beta=_thermal_inputs(electrical_power_w,hydraulic_power_w,1.0,thermal_conductance_w_k,heat_partition)
     if g==0: raise ValueError("positive thermal conductance is required for finite equilibrium")
     return ambient+beta*(e-h)/g
-def thermal_temperature_analytic_k(time_s:Sequence[float],initial_temperature_k:float,ambient_temperature_k:float,electrical_power_w:float,hydraulic_power_w:float,thermal_capacitance_j_k:float,thermal_conductance_w_k:float,heat_partition:float=1.0)->np.ndarray:
+def thermal_temperature_analytic_k(time_s:Sequence[float],initial_temperature_k:float,ambient_temperature_k:float,electrical_power_w:float,hydraulic_power_w:float,thermal_capacitance_j_k:float,thermal_conductance_w_k:float,heat_partition:float)->np.ndarray:
     t=_times(time_s); initial=positive("initial_temperature_k",initial_temperature_k); ambient=positive("ambient_temperature_k",ambient_temperature_k)
     e,h,c,g,beta=_thermal_inputs(electrical_power_w,hydraulic_power_w,thermal_capacitance_j_k,thermal_conductance_w_k,heat_partition)
     q=beta*(e-h); elapsed=t-t[0]
     if g==0: return initial+(q/c)*elapsed
     eq=ambient+q/g
     return eq+(initial-eq)*np.exp(-(g/c)*elapsed)
-def simulate_thermal_temperature_k(time_s:Sequence[float],initial_temperature_k:float,ambient_temperature_k:float,electrical_power_w:float,hydraulic_power_w:float,thermal_capacitance_j_k:float,thermal_conductance_w_k:float,heat_partition:float=1.0,*,rtol:float=1e-9,atol:float=1e-11)->np.ndarray:
+def simulate_thermal_temperature_k(time_s:Sequence[float],initial_temperature_k:float,ambient_temperature_k:float,electrical_power_w:float,hydraulic_power_w:float,thermal_capacitance_j_k:float,thermal_conductance_w_k:float,heat_partition:float,*,rtol:float=1e-9,atol:float=1e-11)->np.ndarray:
     t=_times(time_s); initial=positive("initial_temperature_k",initial_temperature_k); ambient=positive("ambient_temperature_k",ambient_temperature_k)
     e,h,c,g,beta=_thermal_inputs(electrical_power_w,hydraulic_power_w,thermal_capacitance_j_k,thermal_conductance_w_k,heat_partition)
     rtol_value=positive("rtol",rtol); atol_value=positive("atol",atol); loss=e-h

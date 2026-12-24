@@ -20,16 +20,22 @@ The data path is intentionally split into an analog DAQ and a small digital sens
 Pump inlet/outlet pressure taps -- wet/wet differential transmitter
                                              | 0–5 V analog
                                              v
-                                    MCC USB-1608FS-Plus
-                                             | USB
+                              reviewed divider + protection
+                                             |
+                                             v
+                                    ADS1115 ADC (3.3 V)
+                                             | I2C
+                                             v
+                                   Raspberry Pi Pico 2
+                                    +-- I2C: INA260 and ADS1115
+                                    +-- 1-Wire: three DS18B20 probes
+                                    +-- pulse input: YF-S201 via 5 V to 3.3 V level translator
+                                             | USB serial
                                              v
 Linux host running project Python logger
-                                             ^
-                                             | USB serial
-                                   Raspberry Pi Pico 2
-                                    +-- I2C: INA260
-                                    +-- 1-Wire: two DS18B20 probes
-                                    +-- pulse input: YF-S201 via 5 V to 3.3 V level translator
+
+Optional higher-end route: FP5000 analog output -> reviewed interface ->
+MCC USB-1608FS-Plus -> USB -> Linux host Python logger.
 
 YF-S201 is installed in the water return/measurement run only after its
 pressure rating, flow direction, pipe adapters and calibration are checked.

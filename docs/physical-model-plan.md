@@ -146,6 +146,6 @@ Do not cause destructive equipment failures. Do not run cyberattacks, malware, p
 
 ## Phase 0–1 implementation record (24 December 2026)
 
-prototype-selection.md compares the Phase 0 candidates and selects a low-voltage DC recirculating pump loop provisionally. phase-1-system-specification.md defines the boundary and requires flow, corrected pump pressure rise, terminal DC voltage/current, pump/motor temperature, and ambient temperature.
+prototype-selection.md compares the Phase 0 candidates and selects a low-voltage DC recirculating pump loop provisionally. The TOPSFLO TL-B10-C12-0905 is the preferred water-compatible pump candidate; the candidate instrument architecture is documented in phase-1-candidate-instrumentation-and-bom.md. The measurement plan covers flow, corrected pump pressure rise, DC terminal voltage/current, pump/motor temperature, ambient temperature, and bulk-water temperature.
 
-Exact component models and datasheets have not been selected. Therefore no numerical operating envelope or safety approval is claimed. A supervised component-specific hazard review, assembly, calibration, and repeatable baseline measurements are mandatory before the physical Phase 1 gate can pass.
+Several candidate instruments and manufacturer specifications have been screened, but the BOM is not supplier-frozen. Startup current, pressure-line effects, DAQ grounding/signal-level compatibility, pump port/fitting details, and exact component revisions require confirmation. Therefore no site-specific safe operating envelope or safety approval is claimed. A supervised component-specific hazard review, procurement freeze, commissioning, calibration, and repeatable baseline measurements remain mandatory before the physical Phase 1 gate can pass.

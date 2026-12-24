@@ -1,14 +1,18 @@
+module
+
 import Mathlib
 
 /-!
 # 3C Phase 1 formal baseline
 
-Theorems establish dimension identities and elementary consequences of the
-Phase 1 definitions. They do not prove that a lumped thermal model matches a
-physical apparatus; that requires calibration and independent measurements.
+These theorems establish dimensional identities and elementary consequences
+of the Phase 1 definitions. They do not prove that a lumped thermal model
+matches a physical apparatus; that requires calibration and measurements.
 -/
 
 namespace ThreeC
+
+noncomputable section
 
 /-- SI base-dimension exponents: mass, length, time, temperature, current. -/
 structure Dim where
@@ -20,9 +24,12 @@ structure Dim where
   deriving DecidableEq, Repr
 
 instance : HAdd Dim Dim Dim where
-  hAdd a b := ⟨a.mass+b.mass,a.length+b.length,a.time+b.time,a.temperature+b.temperature,a.current+b.current⟩
+  hAdd a b := ⟨a.mass+b.mass,a.length+b.length,a.time+b.time,
+    a.temperature+b.temperature,a.current+b.current⟩
+
 instance : HSub Dim Dim Dim where
-  hSub a b := ⟨a.mass-b.mass,a.length-b.length,a.time-b.time,a.temperature-b.temperature,a.current-b.current⟩
+  hSub a b := ⟨a.mass-b.mass,a.length-b.length,a.time-b.time,
+    a.temperature-b.temperature,a.current-b.current⟩
 
 /-- A real-valued quantity indexed by its SI dimension. -/
 structure Quantity (d : Dim) where
@@ -49,94 +56,118 @@ end Dimension
 
 theorem voltage_times_current_is_power :
     Dimension.voltage + Dimension.current = Dimension.power := by decide
+
 theorem pressure_times_volume_flow_is_power :
     Dimension.pressure + Dimension.volumeFlow = Dimension.power := by decide
+
 theorem pressure_over_density_gravity_is_length :
-    Dimension.pressure - (Dimension.density + Dimension.acceleration) = Dimension.length := by decide
+    Dimension.pressure - (Dimension.density + Dimension.acceleration) =
+      Dimension.length := by decide
+
 theorem power_times_time_is_energy :
     Dimension.power + Dimension.time = Dimension.energy := by decide
+
 theorem energy_over_temperature_is_heat_capacity :
     Dimension.energy - Dimension.temperature = Dimension.heatCapacity := by decide
+
 theorem power_over_temperature_is_thermal_conductance :
     Dimension.power - Dimension.temperature = Dimension.thermalConductance := by decide
+
 theorem power_over_heat_capacity_is_temperature_rate :
     Dimension.power - Dimension.heatCapacity = Dimension.temperatureRate := by decide
 
 /-- Multiplication adds dimensions; division subtracts dimensions. -/
-def qMul {d₁ d₂ : Dim} (x : Quantity d₁) (y : Quantity d₂) : Quantity (d₁+d₂) := ⟨x.value*y.value⟩
-def qDiv {d₁ d₂ : Dim} (x : Quantity d₁) (y : Quantity d₂) : Quantity (d₁-d₂) := ⟨x.value/y.value⟩
+def qMul {d₁ d₂ : Dim} (x : Quantity d₁) (y : Quantity d₂) :
+    Quantity (d₁+d₂) := ⟨x.value*y.value⟩
+
+def qDiv {d₁ d₂ : Dim} (x : Quantity d₁) (y : Quantity d₂) :
+    Quantity (d₁-d₂) := ⟨x.value/y.value⟩
 
 def dcInputPower (voltage current : ℝ) : ℝ := voltage*current
-theorem dc_input_power_nonnegative (hV : 0≤voltage) (hI : 0≤current) :
-    0≤dcInputPower voltage current := by
+
+theorem dc_input_power_nonnegative (hV : 0 ≤ voltage) (hI : 0 ≤ current) :
+    0 ≤ dcInputPower voltage current := by
   exact mul_nonneg hV hI
 
 def hydraulicPower (flow pressureRise : ℝ) : ℝ := flow*pressureRise
-theorem hydraulic_power_nonnegative (hQ : 0≤flow) (hP : 0≤pressureRise) :
-    0≤hydraulicPower flow pressureRise := by
+
+theorem hydraulic_power_nonnegative (hQ : 0 ≤ flow) (hP : 0 ≤ pressureRise) :
+    0 ≤ hydraulicPower flow pressureRise := by
   exact mul_nonneg hQ hP
 
 def lossPower (electrical hydraulic : ℝ) : ℝ := electrical-hydraulic
-theorem loss_power_nonnegative (h : hydraulic≤electrical) :
-    0≤lossPower electrical hydraulic := by
+
+theorem loss_power_nonnegative (h : hydraulic ≤ electrical) :
+    0 ≤ lossPower electrical hydraulic := by
   exact sub_nonneg.mpr h
 
 def efficiency (hydraulic electrical : ℝ) : ℝ := hydraulic/electrical
+
 theorem efficiency_bounds
-    (hHydraulic : 0≤hydraulic) (hOrdered : hydraulic≤electrical)
-    (hElectrical : 0<electrical) :
-    0≤efficiency hydraulic electrical ∧ efficiency hydraulic electrical≤1 := by
+    (hHydraulic : 0 ≤ hydraulic) (hOrdered : hydraulic ≤ electrical)
+    (hElectrical : 0 < electrical) :
+    0 ≤ efficiency hydraulic electrical ∧ efficiency hydraulic electrical ≤ 1 := by
   constructor
   · exact div_nonneg hHydraulic (le_of_lt hElectrical)
   · unfold efficiency
     rw [div_le_iff₀ hElectrical]
     nlinarith
 
-def serviceFraction (flow required : ℝ) : ℝ := min (flow/required) 1
-theorem service_fraction_nonnegative (hFlow : 0≤flow) (hRequired : 0<required) :
-    0≤serviceFraction flow required := by
-  unfold serviceFraction
-  exact min_nonneg (div_nonneg hFlow (le_of_lt hRequired)) (by norm_num)
-theorem service_fraction_le_one (flow required : ℝ) :
-    serviceFraction flow required≤1 := by
-  unfold serviceFraction
-  exact min_le_right _ _
-theorem service_fraction_at_requirement (hRequired : 0<required) :
-    serviceFraction required required=1 := by
-  unfold serviceFraction
-  simp [hRequired]
+def serviceLevel (flow required : ℝ) : ℝ := min (flow/required) 1
 
-/-- Rectangle-sum deficit; nonnegative for nonnegative dt and service at most one. -/
-def sampledServiceDeficit (n : ℕ) (dt : ℝ) (service : Fin n→ℝ) : ℝ :=
-  dt*∑ i : Fin n, (1-service i)
-theorem sampled_service_deficit_nonnegative (hDt : 0≤dt) (hService : ∀ i, service i≤1) :
-    0≤sampledServiceDeficit n dt service := by
+theorem service_level_nonnegative (hFlow : 0 ≤ flow) (hRequired : 0 < required) :
+    0 ≤ serviceLevel flow required := by
+  unfold serviceLevel
+  exact min_nonneg (div_nonneg hFlow (le_of_lt hRequired)) (by norm_num)
+
+theorem service_level_le_one (flow required : ℝ) :
+    serviceLevel flow required ≤ 1 := by
+  unfold serviceLevel
+  exact min_le_right _ _
+
+theorem service_level_at_requirement (hRequired : 0 < required) :
+    serviceLevel required required = 1 := by
+  unfold serviceLevel
+  rw [div_self (ne_of_gt hRequired)]
+  rfl
+
+/-- Rectangle-sum deficit; nonnegative for dt ≥ 0 and every service value ≤ 1. -/
+def sampledServiceDeficit (n : ℕ) (dt : ℝ) (serviceValues : Fin n → ℝ) : ℝ :=
+  dt * ∑ i : Fin n, (1-serviceValues i)
+
+theorem sampled_service_deficit_nonnegative (hDt : 0 ≤ dt)
+    (hValues : ∀ i, serviceValues i ≤ 1) :
+    0 ≤ sampledServiceDeficit n dt serviceValues := by
   unfold sampledServiceDeficit
   apply mul_nonneg hDt
   apply Finset.sum_nonneg
   intro i _
-  exact sub_nonneg.mpr (hService i)
+  exact sub_nonneg.mpr (hValues i)
 
 /-- RHS of C_th*T' = beta*P_loss-G_th*(T-T_a). -/
 def thermalRate (C G beta lossPower temperature ambient : ℝ) : ℝ :=
   (beta*lossPower-G*(temperature-ambient))/C
+
 def thermalEquilibrium (ambient beta lossPower G : ℝ) : ℝ :=
   ambient+beta*lossPower/G
+
 theorem thermal_rhs_zero_at_equilibrium
-    (C G beta lossPower ambient : ℝ) (hC : C≠0) (hG : G≠0) :
+    (C G beta lossPower ambient : ℝ) (hC : C ≠ 0) (hG : G ≠ 0) :
     thermalRate C G beta lossPower
-      (thermalEquilibrium ambient beta lossPower G) ambient=0 := by
+      (thermalEquilibrium ambient beta lossPower G) ambient = 0 := by
   unfold thermalRate thermalEquilibrium
   field_simp [hC,hG]
-  <;> ring
+  ring
 
 /-- Monitor-only status does not enter manually operated physical service. -/
 def monitorOnlyService (flow required : ℝ) (_monitorAvailable : ℝ) : ℝ :=
-  serviceFraction flow required
+  serviceLevel flow required
+
 theorem monitor_only_telemetry_does_not_change_service
     (flow required monitor₁ monitor₂ : ℝ) :
     monitorOnlyService flow required monitor₁ =
       monitorOnlyService flow required monitor₂ := by
   rfl
 
+end
 end ThreeC

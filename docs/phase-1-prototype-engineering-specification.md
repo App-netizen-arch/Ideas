@@ -4,7 +4,7 @@
 **Reference demonstrator:** isolated low-voltage DC recirculating clean-water pump loop.
 
 ## 1. Measurement objective
-Measure pump-terminal DC voltage/current, volumetric flow, corrected pump total-pressure rise, pump/motor temperature, ambient temperature, and bulk-water temperature for fluid-property provenance. All channels share a documented time basis. Monitoring availability is recorded separately from command/actuation.
+Measure pump-terminal DC voltage/current, volumetric flow, corrected pump total-pressure rise, pump/motor temperature, ambient temperature, and bulk-water temperature for fluid-property provenance. The candidate architecture uses three DS18B20 probe assemblies (pump case, ambient, bulk water), subject to authenticity and calibration checks. All channels share a documented time basis. Monitoring availability is recorded separately from command/actuation.
 
 ## 2. Functional architecture
 DC supply → protected DC pump circuit → pump/motor → recirculating hydraulic loop → reservoir/return.
@@ -69,7 +69,7 @@ Preserve raw data unchanged in CSV or another documented open format. Each row i
 
 ## 8. Candidate instrumentation and BOM
 
-The detailed candidate architecture and preliminary bill of materials are in `phase-1-candidate-instrumentation-and-bom.md`. The current candidates are TOPSFLO TL-B10-C12-0905 pump, Honeywell FP5000 wet/wet differential transmitter, MCC USB-1608FS-Plus DAQ, Adafruit INA260 breakout, YF-S201 flow sensor, DS18B20 temperature probes, and Raspberry Pi Pico 2 sensor interface. The candidates are not a frozen purchase list; supplier confirmation, exact port/fitting selection, calibration, signal integrity, and supervisor approval remain necessary.
+The detailed candidate architecture and preliminary bill of materials are in `phase-1-candidate-instrumentation-and-bom.md`. The current candidates are TOPSFLO TL-B10-C12-0905 pump, Honeywell FP5000 wet/wet differential transmitter, ADS1115 low-rate ADC with Raspberry Pi Pico 2 interface (MCC USB-1608FS-Plus retained as a higher-end alternative), Adafruit INA260 breakout, YF-S201 flow sensor, and three DS18B20 temperature probes. The candidates are not a frozen purchase list; supplier confirmation, exact port/fitting selection, ADS1115 input scaling/protection, calibration, signal integrity, and supervisor approval remain necessary. See `phase-0-cost-and-availability-screen.md` for public price observations and the excluded-cost list.
 
 ## 9. Approval boundary
 This document completes design-level requirements for instrumentation and calibration evidence. It does not select hardware, establish numerical safe limits, certify the apparatus, or authorise construction. The physical Phase 1 gate remains open until exact components are selected, a competent supervisor approves the site-specific assessment/procedure, and calibrated repeated baseline measurements are collected.

@@ -26,7 +26,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if grep -nE '\\bsorry\\b|\\badmit\\b' ThreeC.lean; then
+          if grep -nE '(^|[^[:alnum:]_])(sorry|admit)([^[:alnum:]_]|$)' ThreeC.lean; then
             echo "Forbidden proof placeholder found."
             exit 1
           fi

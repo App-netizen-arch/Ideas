@@ -30,9 +30,9 @@ The pump loop is preferred because its initial service variable is directly meas
 | INA260 breakout, Adafruit product 4226 | Adafruit official store | USD 9.95; about PKR 2,751 at NBP TT selling rate | Import, shipping and tax excluded; not a local Pakistan retail quotation |
 | TOPSFLO TL-B10-C12-0905 pump | TOPSFLO manufacturer supplies specifications but no public price. Wholesale catalogue lists TL-B10 series at USD 15.32/kit; eBay exact-code listing at USD 29.99 is an open-box US listing | Rough conversion PKR 4,230–8,290 | Not a delivered Pakistan quote; wholesale availability, condition, exact production revision and shipping require written confirmation |
 | Honeywell FP5000 differential pressure transmitter | Manufacturer datasheet/product page; no public price verified | Quote required | Likely a major cost uncertainty; exact configured code and pressure range must be quoted |
-| MCC USB-1608FS-Plus DAQ | Digilent official store | USD 471; about PKR 130,172 at NBP TT selling rate | High-end alternative; shipping, duty and tax excluded |
+| MCC USB-1608FS-Plus DAQ | Digilent official product page variants | USD 459 on the standard page and USD 471 on a currency-specific page; about PKR 126,914–130,172 at NBP TT selling rate | High-end alternative; listing prices differ by page/locale; shipping, duty and tax excluded |
 
-The NBP 24 December 2026 ready-transaction TT selling rate was PKR 276.50/USD. Foreign-price conversions above are arithmetic planning values, not a promise of bank conversion, card rate, customs valuation, or landed cost. <https://www.nbp.com.pk/RateSheetFiles/NBP-RateSheet-24-12-2026.pdf>
+The NBP 24 December 2026 ready-transaction TT selling rate was PKR 276.50/USD. Digilent's standard product page displayed USD 459, while its currency-specific page displayed USD 471; the range above preserves that listing discrepancy. Foreign-price conversions are arithmetic planning values, not a promise of bank conversion, card rate, customs valuation, or landed cost. <https://www.nbp.com.pk/RateSheetFiles/NBP-RateSheet-24-12-2026.pdf>
 
 Primary price/technical links:
 - ADS1115: https://alphaelectronics.pk/product/ads1115-16-bit-adc-4-channel-module-with-pga/ ; https://robostan.pk/products/ads1115-16-bit-adc-4-channel-module-with-pga ; https://arduino.pk/product/ads1115/
@@ -48,7 +48,7 @@ Primary price/technical links:
 
 A limited subtotal for three DS18B20 probes, YF-S201, ADS1115, Pico 2 and one INA260 is approximately **PKR 7,000–7,950** using the public listings above. This excludes the pump, differential-pressure transmitter, 12 V supply, electrical protection, wiring, resistor/protection network, tubing, fittings, reservoir, enclosure, reference standards, shipping, duties and taxes. It is not the apparatus budget.
 
-Substituting the MCC USB-1608FS-Plus for the ADS1115 adds roughly PKR 129,000 to the public-listing arithmetic before import costs. The MCC device has stronger simultaneous-channel DAQ capabilities; the ADS1115 route is an economical low-rate candidate only. The choice must be made from the required measurement uncertainty, common-mode constraints, transient bandwidth and synchronization—not price alone.
+Substituting the MCC USB-1608FS-Plus for the ADS1115 adds roughly PKR 126,000–130,000 to the public-listing arithmetic before import costs. The MCC device has stronger simultaneous-channel DAQ capabilities; the ADS1115 route is an economical low-rate candidate only. The choice must be made from the required measurement uncertainty, common-mode constraints, transient bandwidth and synchronization—not price alone.
 
 ## 4. Decision and procurement hold points
 

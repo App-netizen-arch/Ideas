@@ -102,7 +102,7 @@ This repository establishes the programme and development scaffold. It does **no
 | Phase | Status |
 |---|---|
 | 0 — Foundations, literature and specification | Research/documentary gate passed; see docs/phase-0-literature-review.md and docs/prototype-selection.md. |
-| 1 — System definition and baseline | Mathematical specification and Python baseline implemented; physical exit gate pending. See docs/phase-1-system-specification.md and docs/phase-0-1-completion-record.md. |
+| 1 — System definition and baseline | Mathematical specification, Python baseline, Lean build/axiom audit, and 15-test Python CI (3.11/3.12) passed; physical-engineering gate remains open. See docs/phase-1-system-specification.md and docs/phase-0-1-completion-record.md. |
 | 2–7 | Not started. |
 
 The first system is a low-voltage DC recirculating pump loop. Baseline equations are P_e=VI, P_h=Q delta-p, P_loss=P_e-P_h, and C_th dT_p/dt=beta P_loss-G_th(T_p-T_a). P_loss is a quasi-steady non-hydraulic residual, not direct calorimetry; beta must be calibrated. Monitoring telemetry is distinct from command/actuation. A provisional candidate instrument architecture and BOM are documented in docs/phase-1-candidate-instrumentation-and-bom.md; a date-stamped PKR cost and availability screen is in docs/phase-0-cost-and-availability-screen.md. Supplier confirmation, supervisor review, physical assembly and calibration remain open. Synthetic tests are not physical validation.

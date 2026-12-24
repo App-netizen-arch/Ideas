@@ -136,7 +136,7 @@ def sampledServiceDeficit (n : ℕ) (dt : ℝ) (serviceValues : Fin n → ℝ) :
   dt * ∑ i : Fin n, (1-serviceValues i)
 
 theorem sampled_service_deficit_nonnegative (hDt : 0 ≤ dt)
-    (hValues : ∀ i, serviceValues i ≤ 1) :
+    (serviceValues : Fin n → ℝ) (hValues : ∀ i, serviceValues i ≤ 1) :
     0 ≤ sampledServiceDeficit n dt serviceValues := by
   unfold sampledServiceDeficit
   apply mul_nonneg hDt

@@ -138,18 +138,28 @@ theorem service_level_at_requirement (hRequired : 0 < required) :
   rw [div_self (ne_of_gt hRequired)]
   exact min_self 1
 
-/-- Rectangle-sum deficit; nonnegative for dt ≥ 0 and every service value ≤ 1. -/
-def sampledServiceDeficit (n : ℕ) (dt : ℝ) (serviceValues : Fin n → ℝ) : ℝ :=
-  dt * ∑ i : Fin n, (1-serviceValues i)
+/-- Composite trapezoidal service deficit for n adjacent sample intervals. -/
+def trapezoidalServiceDeficit (n : ℕ) (times : Fin (n+1) → ℝ)
+    (serviceValues : Fin (n+1) → ℝ) : ℝ :=
+  ∑ i : Fin n,
+    (times i.succ - times i.castSucc) *
+      ((1-serviceValues i.castSucc) + (1-serviceValues i.succ)) / 2
 
-theorem sampled_service_deficit_nonnegative (hDt : 0 ≤ dt)
-    (serviceValues : Fin n → ℝ) (hValues : ∀ i, serviceValues i ≤ 1) :
-    0 ≤ sampledServiceDeficit n dt serviceValues := by
-  unfold sampledServiceDeficit
-  apply mul_nonneg hDt
+theorem trapezoidal_service_deficit_nonnegative (n : ℕ)
+    (times : Fin (n+1) → ℝ) (serviceValues : Fin (n+1) → ℝ)
+    (hTime : ∀ i : Fin n, times i.castSucc ≤ times i.succ)
+    (hService : ∀ i : Fin (n+1), serviceValues i ≤ 1) :
+    0 ≤ trapezoidalServiceDeficit n times serviceValues := by
+  unfold trapezoidalServiceDeficit
   apply Finset.sum_nonneg
   intro i _
-  exact sub_nonneg.mpr (hValues i)
+  apply mul_nonneg
+  · exact sub_nonneg.mpr (hTime i)
+  · apply div_nonneg
+    · exact add_nonneg
+        (sub_nonneg.mpr (hService i.castSucc))
+        (sub_nonneg.mpr (hService i.succ))
+    · norm_num
 
 /-- RHS of C_th*T' = beta*P_loss-G_th*(T-T_a). -/
 def thermalRate (C G beta lossPower temperature ambient : ℝ) : ℝ :=

@@ -1,48 +1,59 @@
 # Candidate Component Datasheet Review — Recirculating Pump
 
 **Review date:** 24 December 2026  
-**Status:** desk research only; no purchase or operating approval.
+**Status:** desk-based screening. The preferred candidate is not purchased, received, inspected, or approved for use.
 
-## 1. Candidate examined
+## 1. Preferred water-compatible candidate
 
-Davies, Craig EBP23, 12 V DC, product code **9051** (pump only).
+**Manufacturer:** Changsha TOPS Industry & Technology Co., Ltd. (TOPSFLO)  
+**Product family:** TL-B10 brushless DC centrifugal water pump  
+**Candidate code:** **TL-B10-C12-0905** (12 V variant)
 
-Manufacturer product page:  
-https://daviescraig.com/product/ebp23-electric-booster-pump-12v-9051/ebp23-electric-booster-pump-12v-9051
+Official product page: https://www.topsflo.com/brushless-dc-pump/brushless-dc-pump.html  
+Manufacturer performance-curve image: https://www.topsflo.com/d/pic/tl-b-series/b10.png
 
-The manufacturer's current product page lists:
+The manufacturer identifies pure water as the pump medium, describes all wetted materials as FDA-approved, and lists continuous-duty operation. The TL-B10 product table identifies the C12-0905 variant as 12 V DC, 1.38 A rated current, 9 L/min maximum water flow, and 5 m maximum water head. The manufacturer also says the pump is not self-priming and must not run dry.
 
-| Item | Published specification |
+| Property | Manufacturer-published information |
 |---|---:|
-| Nominal voltage | 12 V DC |
-| Operating voltage | 6–18 V DC |
-| Maximum current | 1.25 A |
-| Maximum flow rate | 23 L/min |
-| Rated flow rate at 10 kPa | 17.25 L/min |
-| Maximum head pressure | 0.25 bar (25 kPa) |
-| Maximum head height | 2.5 m |
-| Fluid temperature | −40 °C to 120 °C |
-| Burst pressure | 250 kPa |
-| Hose fitment | 19 mm |
-| Pump type | Brushless magnetic-drive pump |
+| Candidate model | TL-B10-C12-0905 |
+| Rated voltage | 12 V DC |
+| Rated current | 1.38 A |
+| Maximum water flow | 9 L/min |
+| Maximum static head | 5 m |
+| Liquid medium | Pure water |
+| Working-voltage range (TL-B10 series) | 6–18 V for 12 V series |
+| Working mode | Continuous |
+| Pump type | Brushless DC centrifugal, magnetic drive |
+| Important operating restriction | Not self-priming; dry running prohibited |
+| Curve | Manufacturer image linked above |
 
-The operating head/pressure and burst-pressure entries are different specifications. **250 kPa burst pressure must not be treated as an allowable continuous operating pressure.** The published maximum head pressure is 25 kPa.
+The curve is manufacturer-published for the TL-B10-C12-0905 variant. Its axes show flow against head; the endpoints are not a single operating point. The pump operating point must be computed from the actual system curve and checked against the full-resolution manufacturer curve or written supplier data. Do not assume 9 L/min and 5 m occur simultaneously.
 
-## 2. Compatibility issue
+A derived nominal electrical product (12\,V\times1.38\,A=16.56\,W) is only a rating-based estimate from nominal voltage and listed current, not a separately published guaranteed steady input power or startup current.
 
-Davies, Craig's general EWP/EBP product guidance recommends a 50% glycol-in-water coolant mixture:
-https://daviescraig.com/electric-booster-pumps
+## 2. Alternate screened and rejected candidate
 
-The exact glycol chemistry and compatibility with a clean-water-only experiment are not established by the product page. The project's current baseline assumes clean water and a constant reference density. Therefore this pump is **not approved for selection** until the manufacturer confirms the intended fluid composition and the model is updated to use the correct density and viscosity. Do not silently substitute coolant properties with water properties.
+**Davies, Craig EBP23, product code 9051**  
+Official product page: https://daviescraig.com/product/ebp23-electric-booster-pump-12v-9051/ebp23-electric-booster-pump-12v-9051
 
-## 3. Engineering implications if this candidate is reconsidered
+This candidate lists 12 V nominal operation, 6–18 V operating range, 1.25 A maximum current, up to 23 L/min, 17.25 L/min at 10 kPa, maximum head pressure 25 kPa, and 19 mm hose fitment. However, the manufacturer's general EBP guidance recommends a 50% glycol/water coolant mixture. That conflicts with the project's clean-water baseline unless the manufacturer confirms pure-water compatibility and the model's fluid-property assumptions are revised. It is therefore not preferred for the current clean-water model. Its 250 kPa burst-pressure figure must not be interpreted as an allowable continuous working pressure.
 
-- The supply, wiring, fuse, connectors, and current measurement must be selected from the exact pump/harness instructions and the approved laboratory design. The 1.25 A maximum current alone does not establish fuse or cable ratings.
-- Tubing, fittings, pressure sensors, and reservoir connections require their own published working-pressure ratings and compatibility checks.
-- The pump is a candidate for a closed recirculating loop, but installation orientation, priming, duty, minimum inlet conditions, and fluid requirements must be confirmed from the exact current installation instructions.
-- The pump's maximum fluid-temperature rating does not establish a safe motor-surface temperature limit for the one-node thermal model.
-- Its maximum flow and head figures are end-point specifications; the actual operating point must be obtained from the manufacturer's pressure–flow curve and the measured loop system curve.
+## 3. Outstanding supplier and engineering confirmations
 
-## 4. Decision
+Before the TL-B10-C12-0905 candidate can be frozen into a procurement BOM, obtain the current controlled datasheet and written supplier confirmation of:
 
-**No component has been selected.** EBP23 9051 is a documented candidate, not a procurement recommendation. The unresolved coolant requirement conflicts with the current clean-water assumption, so the candidate cannot close the Phase 0/1 hardware-selection gate. Obtain written manufacturer confirmation or choose a different pump with a suitable water-compatibility statement and complete datasheet. A competent supervisor must approve the final parts and site-specific hazard assessment before construction or energising.
+1. Exact wetted-material/chemical compatibility for the intended clean water and any additives.
+2. Maximum continuous working pressure at inlet/outlet and permissible pressure transients.
+3. Startup/inrush current, recommended supply rating, overcurrent protection, polarity, and wiring/harness details.
+4. Port geometry, connection type, hose compatibility, mounting orientation, flooded-suction/priming requirements, and minimum inlet conditions.
+5. Whether the supplied production revision exactly matches the published curve and specifications.
+6. Availability, warranty, and supplier traceability for the exact candidate code.
+
+The current published page does not provide all of these. The nominal 1.38 A current must not be used alone to choose a fuse, cable, connector, or current-limit setting.
+
+## 4. Selection decision
+
+The **pump-loop concept is retained**. The TL-B10-C12-0905 is the preferred *candidate* because the manufacturer documents pure-water service and supplies a variant-specific flow/head curve. It is not yet a final selected component. No numerical safe operating envelope or build permission follows from this desk review.
+
+No pump, supply, fuse, pressure sensor, flow sensor, tubing, or reservoir has been purchased or physically tested. A competent laboratory supervisor must review the exact controlled datasheets, complete parts list, electrical/water separation, containment, and local risk assessment before construction or energising.

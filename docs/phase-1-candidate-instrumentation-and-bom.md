@@ -131,4 +131,4 @@ These links support the desk-screened specifications above. A live product page 
 
 The YF-S201 supplier/vendor descriptions are not uniform: the published accuracy may be ±5% or ±10% depending on the exact variant and supplier. Some product pages label a pressure value as a maximum or proof pressure rather than a continuous working pressure. The project must not use any such value as the permitted system pressure without a controlled specification from the exact supplier. A calibration curve for the exact delivered unit is mandatory.
 
-No local PKR cost estimate is included because the final variants, supply, fittings, and calibration references are not frozen and no current supplier quotations have been obtained. A costed BOM is a procurement step after the engineering hold points close.
+Retail price observations and the partial small-electronics subtotal are recorded in `phase-0-cost-and-availability-screen.md`. They are not a total-system price or formal quotations. The exact pressure transducer, pump delivered price, isolated supply, protection, plumbing, calibration references, freight, taxes and supplier-confirmed variants remain unpriced.

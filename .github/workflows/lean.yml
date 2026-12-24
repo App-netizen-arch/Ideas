@@ -44,6 +44,11 @@ jobs:
           failures = []
           audited = 0
           for line in lines:
+              if not line.startswith("'ThreeC."):
+                  continue
+              if "does not depend on any axioms" in line:
+                  audited += 1
+                  continue
               if "depends on axioms:" not in line:
                   continue
               audited += 1
@@ -52,11 +57,11 @@ jobs:
               unexpected = [name for name in names if name not in allowed]
               if unexpected:
                   failures.append((line, unexpected))
-          if audited == 0:
-              raise SystemExit("No theorem axiom reports were produced.")
+          if audited != 17:
+              raise SystemExit(f"Expected 17 audited theorem declarations, found {audited}.")
           if failures:
               for line, unexpected in failures:
                   print(f"Unexpected axioms {unexpected}: {line}")
               raise SystemExit(1)
-          print(f"Audited {audited} theorem declarations; only the standard allowed axioms occur.")
+          print(f"Audited all {audited} theorem declarations; only the standard allowed axioms occur.")
           PY

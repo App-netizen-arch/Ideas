@@ -4,7 +4,7 @@
 **Reference demonstrator:** isolated low-voltage DC recirculating clean-water pump loop.
 
 ## 1. Measurement objective
-Measure pump-terminal DC voltage/current, volumetric flow, corrected pump total-pressure rise, pump/motor temperature, and ambient temperature. All channels share a documented time basis. Monitoring availability is recorded separately from command/actuation.
+Measure pump-terminal DC voltage/current, volumetric flow, corrected pump total-pressure rise, pump/motor temperature, ambient temperature, and bulk-water temperature for fluid-property provenance. All channels share a documented time basis. Monitoring availability is recorded separately from command/actuation.
 
 ## 2. Functional architecture
 DC supply → protected DC pump circuit → pump/motor → recirculating hydraulic loop → reservoir/return.
@@ -15,6 +15,7 @@ Measurement channels:
 - Differential pressure at documented inlet/outlet pressure taps, corrected for elevation and velocity terms where material.
 - Pump/motor surface temperature at a repeatable documented location.
 - Ambient temperature near the apparatus, outside direct motor exhaust/heat plume.
+- Bulk-water temperature at a documented point, used to justify or revise the constant-density approximation.
 - Logger records timestamp, channel, value, SI unit, instrument ID, calibration status, and quality flag.
 
 The logger is observational only. It is not a protective device.
@@ -66,5 +67,9 @@ Estimate C_th, G_th, and beta only if calibration data make them identifiable. R
 ## 7. Data and uncertainty
 Preserve raw data unchanged in CSV or another documented open format. Each row includes UTC timestamp, run ID, channel, value, SI unit, instrument ID, calibration reference, and quality flag. Store metadata using repository schemas. Report uncertainty for derived powers and efficiency, accounting for correlated measurements where relevant.
 
-## 8. Approval boundary
+## 8. Candidate instrumentation and BOM
+
+The detailed candidate architecture and preliminary bill of materials are in `phase-1-candidate-instrumentation-and-bom.md`. The current candidates are TOPSFLO TL-B10-C12-0905 pump, Honeywell FP5000 wet/wet differential transmitter, MCC USB-1608FS-Plus DAQ, Adafruit INA260 breakout, YF-S201 flow sensor, DS18B20 temperature probes, and Raspberry Pi Pico 2 sensor interface. The candidates are not a frozen purchase list; supplier confirmation, exact port/fitting selection, calibration, signal integrity, and supervisor approval remain necessary.
+
+## 9. Approval boundary
 This document completes design-level requirements for instrumentation and calibration evidence. It does not select hardware, establish numerical safe limits, certify the apparatus, or authorise construction. The physical Phase 1 gate remains open until exact components are selected, a competent supervisor approves the site-specific assessment/procedure, and calibrated repeated baseline measurements are collected.

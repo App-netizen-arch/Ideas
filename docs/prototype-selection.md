@@ -24,7 +24,7 @@ Excluded: upstream mains distribution, grid dynamics, live OT, remote control ne
 
 ## Component datasheet screen
 
-A manufacturer-documented candidate (Davies, Craig EBP23, product code 9051) has been screened in `candidate-component-datasheet-review.md`. Its published voltage, current, flow, head, hose, temperature, and burst specifications are recorded there. The manufacturer's general EBP guidance recommends a 50% glycol/water coolant mixture, which conflicts with the current clean-water simplification until compatibility and fluid properties are confirmed. This candidate is therefore **not selected or approved**. No exact pump, supply, sensor, tubing, or fitting BOM is authorised.
+A manufacturer-documented preferred candidate (TOPSFLO TL-B10-C12-0905) is screened in `candidate-component-datasheet-review.md`. Its manufacturer page lists a 12 V DC, 1.38 A, 9 L/min maximum-flow, 5 m maximum-head variant and specifies pure-water media, but dry running is prohibited and the pump is not self-priming. A manufacturer flow/head curve is linked in the review. The earlier Davies, Craig EBP23 is retained as a rejected alternative because the manufacturer's general EBP guidance recommends glycol/water coolant. The TOPSFLO candidate is not yet frozen into the procurement BOM: startup current, allowable continuous pressure, wiring protection, exact port details, and controlled datasheet revision still require supplier confirmation.
 
 ## Safety hold point
 

@@ -25,6 +25,7 @@ def hydraulic_efficiency(hydraulic_power_w_value: float,electrical_input_power_w
     if h>e: raise ValueError("hydraulic power exceeds electrical input; inspect boundary, units, time alignment, and uncertainty")
     return h/e
 def nonhydraulic_power_loss_w(electrical_input_power_w: float,hydraulic_power_w_value: float)->float:
+    """Return the quasi-steady boundary residual P_e-P_h, not a direct heat measurement."""
     e=nonnegative("electrical_input_power_w",electrical_input_power_w); h=nonnegative("hydraulic_power_w",hydraulic_power_w_value)
     if h>e: raise ValueError("hydraulic power cannot exceed electrical input in this model")
     return e-h

@@ -143,7 +143,7 @@ def trapezoidalServiceDeficit (n : ℕ) (times : Fin (n+1) → ℝ)
     (serviceValues : Fin (n+1) → ℝ) : ℝ :=
   ∑ i : Fin n,
     (times i.succ - times i.castSucc) *
-      ((1-serviceValues i.castSucc) + (1-serviceValues i.succ)) / 2
+      (((1-serviceValues i.castSucc) + (1-serviceValues i.succ)) / 2)
 
 theorem trapezoidal_service_deficit_nonnegative (n : ℕ)
     (times : Fin (n+1) → ℝ) (serviceValues : Fin (n+1) → ℝ)

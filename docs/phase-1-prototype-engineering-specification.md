@@ -1,0 +1,70 @@
+# Phase 1 — Prototype Engineering Specification and Calibration Plan
+
+**Status:** design requirements defined; procurement, construction, and operation are not authorised by this document.
+**Reference demonstrator:** isolated low-voltage DC recirculating clean-water pump loop.
+
+## 1. Measurement objective
+Measure pump-terminal DC voltage/current, volumetric flow, corrected pump total-pressure rise, pump/motor temperature, and ambient temperature. All channels share a documented time basis. Monitoring availability is recorded separately from command/actuation.
+
+## 2. Functional architecture
+DC supply → protected DC pump circuit → pump/motor → recirculating hydraulic loop → reservoir/return.
+
+Measurement channels:
+- DC voltage and current at pump terminals using appropriately rated calibrated instruments.
+- Flow in a declared loop section.
+- Differential pressure at documented inlet/outlet pressure taps, corrected for elevation and velocity terms where material.
+- Pump/motor surface temperature at a repeatable documented location.
+- Ambient temperature near the apparatus, outside direct motor exhaust/heat plume.
+- Logger records timestamp, channel, value, SI unit, instrument ID, calibration status, and quality flag.
+
+The logger is observational only. It is not a protective device.
+
+## 3. Component and instrument selection requirements
+
+No make/model is selected until availability, datasheets, and supervisor review.
+
+| Item | Required selection evidence |
+|---|---|
+| DC supply | Certified isolated commercial unit; rating compatible with pump; protection/current limiting within published specification |
+| Pump/motor | Manufacturer DC rating, pump curve, allowable duty, fluid compatibility, temperature/pressure limits, installation orientation |
+| Tubing/fittings | Water compatibility; documented internal diameter and pressure rating |
+| Reservoir/containment | Stable compatible vessel with suitable capacity/freeboard and spill containment |
+| Flow instrument | Range covers expected flow; accuracy/resolution and reference calibration method documented |
+| Differential-pressure instrument | Range covers pump curve without overload; accuracy, zeroing, ports and compatibility documented |
+| Voltage/current measurement | DC-capable and appropriately rated; calibration or documented reference check |
+| Temperature sensors | Suitable range/accuracy; repeatable attachment method |
+| Data acquisition | Common clock or measured clock offset; justified sample rate; raw export |
+| Protection/enclosure | Component-rated protection, covered terminals, strain relief, accessible isolation; supervisor review |
+
+Nominal ratings must be checked together with manufacturer operating curves and installation requirements.
+
+## 4. Calibration and commissioning plan
+Before any baseline run:
+1. Record instrument identity, range, resolution, calibration date/status, and uncertainty.
+2. Zero differential-pressure channel and check offset/drift.
+3. Compare flow readings with a traceable or documented reference across the intended range.
+4. Verify voltage/current channels against a suitable calibrated reference without exceeding ratings.
+5. Compare temperature channels against a suitable reference at multiple points in the intended safe range.
+6. Measure timestamp offsets and confirm synchronization is adequate for relevant transients.
+7. Record tubing geometry, pressure-tap locations/elevations, reservoir level, fluid temperature, and ambient conditions.
+8. Obtain supervisor approval of electrical, water, thermal, mechanical, and spill risks.
+9. Commission only under a separately approved procedure and manufacturer limits.
+10. Repeat checks after sensor relocation, plumbing changes, repair, or unexplained drift.
+
+Calibration records include instrument/model/serial, reference ID, date, operator role, checked points, raw readings, correction, uncertainty, pass/fail criterion, and next due date. Do not invent certificates or claim traceability without evidence.
+
+## 5. Baseline protocol
+Declare prototype revision; component datasheet revisions; fluid/ambient conditions; reservoir level; pump configuration; measurement ranges/sample rates; settling criterion; run duration; stop conditions; and data-quality rules. Collect multiple independent runs after stable operation is defined. Preserve valid raw runs and document exclusions.
+
+For synchronized samples calculate:
+P_e = V I; P_h = Q Δp_p; P_loss = P_e − P_h; S = min(Q/Q_req, 1).
+Do not clip negative losses or efficiencies above one; investigate boundary, sign, calibration, timing, and uncertainty.
+
+## 6. Thermal parameter identification
+Estimate C_th, G_th, and beta only if calibration data make them identifiable. Report intervals/covariance, residual structure, sensitivity to initial guesses, and alternative model fit. Keep separate runs for held-out validation. If parameters cannot be identified separately, report identifiable combinations or reject the one-node model.
+
+## 7. Data and uncertainty
+Preserve raw data unchanged in CSV or another documented open format. Each row includes UTC timestamp, run ID, channel, value, SI unit, instrument ID, calibration reference, and quality flag. Store metadata using repository schemas. Report uncertainty for derived powers and efficiency, accounting for correlated measurements where relevant.
+
+## 8. Approval boundary
+This document completes design-level requirements for instrumentation and calibration evidence. It does not select hardware, establish numerical safe limits, certify the apparatus, or authorise construction. The physical Phase 1 gate remains open until exact components are selected, a competent supervisor approves the site-specific assessment/procedure, and calibrated repeated baseline measurements are collected.

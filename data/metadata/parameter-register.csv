@@ -1,0 +1,20 @@
+parameter_id,symbol,description,unit,status,source_or_identification_method,notes
+P-001,V,DC pump-terminal voltage,V,to_measure,calibrated voltmeter or rated acquisition channel,Synchronize with current
+P-002,I,DC pump-terminal current,A,to_measure,calibrated ammeter or rated acquisition channel,Use DC formula only
+P-003,Q,Volumetric flow rate,m^3/s,to_measure,calibrated flow meter,SI internally
+P-004,dp_p,Corrected pump total-pressure rise,Pa,to_measure,calibrated differential-pressure sensor,Correct velocity/elevation if needed
+P-005,rho,Water density at reference temperature,kg/m^3,to_source,traceable property source or temperature correction,Constant-density approximation initially
+P-006,g,Gravitational acceleration,m/s^2,declared,9.80665,Declared calculation convention
+P-007,T_p,Pump/motor thermal-node temperature,K,to_measure,calibrated temperature sensor,Convert Celsius to kelvin
+P-008,T_a,Ambient temperature,K,to_measure,calibrated temperature sensor,Measure near apparatus
+P-009,C_th,Effective lumped thermal capacitance,J/K,to_identify,designated thermal calibration runs,Check identifiability
+P-010,G_th,Effective thermal conductance,W/K,to_identify,designated thermal calibration runs,Valid near fitted operating point
+P-011,beta,Loss-power fraction entering thermal node,1,to_identify,thermal calibration and model fit,Constrain to [0,1]
+P-012,Q_req,Required flow for service,m^3/s,to_define,application-level service requirement,Not nameplate rating by default
+P-013,a_E,Normalized available electrical power,1,to_define,available source rating relative to declared reference,Not consumed power
+P-014,c_m,Monitoring/telemetry availability,1,to_define,data completeness rule,Not command authority
+P-015,c_a,Command/actuation availability,1,to_define,documented actuator-path test,Only if operation depends on it
+P-016,L,Straight pipe length,m,to_measure,physical measurement,Darcy-Weisbach model
+P-017,D,Pipe internal diameter,m,to_source_or_measure,manufacturer data or measured diameter,Not nominal diameter
+P-018,f,Darcy friction factor,1,to_identify_or_source,documented Reynolds/roughness method,Do not invent
+P-019,K_j,Minor-loss coefficient,1,to_source_or_identify,source or calibration,Record each fitting

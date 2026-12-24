@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "3C research scenario metadata",
+  "description": "Metadata only; this schema does not imply unapproved dynamic equations.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "scenario_id",
+    "name",
+    "phase",
+    "baseline",
+    "initial_conditions",
+    "disturbances"
+  ],
+  "properties": {
+    "scenario_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "phase": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 7
+    },
+    "baseline": {
+      "type": "boolean"
+    },
+    "initial_conditions": {
+      "type": "object",
+      "additionalProperties": {
+        "type": [
+          "number",
+          "string",
+          "boolean",
+          "null"
+        ]
+      }
+    },
+    "disturbances": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "domain",
+          "description"
+        ],
+        "properties": {
+          "domain": {
+            "enum": [
+              "energy",
+              "thermal_environment",
+              "monitoring_telemetry",
+              "command_actuation"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "onset_s": {
+            "type": "number",
+            "minimum": 0
+          },
+          "duration_s": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "intensity": {
+            "type": [
+              "number",
+              "string",
+              "null"
+            ]
+          },
+          "intensity_unit": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "evidence_category": {
+            "enum": [
+              "measured_observation",
+              "source_derived_parameter",
+              "model_assumption",
+              "synthetic_test"
+            ]
+          }
+        }
+      }
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

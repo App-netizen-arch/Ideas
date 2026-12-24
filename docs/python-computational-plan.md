@@ -159,3 +159,12 @@ Every experiment should record, at minimum:
 - [ ] Results can be regenerated from a clean environment.
 - [ ] Calibration and validation are distinguished.
 - [ ] No result is described as validated without corresponding evidence.
+
+
+## Phase 0–1 implementation record (24 December 2026)
+
+The package now includes energy.py, hydraulics.py, thermal.py, metrics.py, and units.py. tests/test_phase01.py checks DC input/energy, pump head/power, Darcy–Weisbach loss, energy consistency, thermal equilibrium, numerical integration versus a closed-form solution, service/deficit bounds, invalid inputs, and SI dimension identities.
+
+Data contracts and software boundaries are documented in python-architecture-phase-0-1.md, with the parameter register and JSON schemas in data/metadata/. No Phase 2 coupling or cascade model has been added.
+
+**Local verification:** 15 tests passed, Python compilation passed, and both JSON Schemas passed Draft 2020-12 meta-schema validation. Remote CI is the next check.

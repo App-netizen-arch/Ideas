@@ -95,3 +95,16 @@ See **docs/research-governance.md** and **docs/validation-and-data-plan.md**.
 ## Current status
 
 This repository establishes the programme and development scaffold. It does **not** claim that the coupled theory, simulation, or physical prototype has been completed or validated.
+
+
+## Phase 0–1 status — 24 December 2026
+
+| Phase | Status |
+|---|---|
+| 0 — Foundations, literature and specification | Research/documentary gate passed; see docs/phase-0-literature-review.md and docs/prototype-selection.md. |
+| 1 — System definition and baseline | Mathematical specification and Python baseline implemented; physical exit gate pending. See docs/phase-1-system-specification.md and docs/phase-0-1-completion-record.md. |
+| 2–7 | Not started. |
+
+The first system is a low-voltage DC recirculating pump loop. Baseline equations are P_e=VI, P_h=Q delta-p, P_loss=P_e-P_h, and C_th dT_p/dt=beta P_loss-G_th(T_p-T_a). Monitoring telemetry is distinct from command/actuation. Exact component selection, supervised safety review, physical assembly, sensor calibration, and repeated measured baselines remain open. Synthetic tests are not physical validation.
+
+Install with python -m pip install -e ".[dev]" and run python -m pytest. The Lean project is in formalization/ and uses Lean 4.37.1 / Mathlib 4.37.1; run lake build there. See the Phase 0–1 completion record for verification limits.

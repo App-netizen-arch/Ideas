@@ -1,0 +1,22 @@
+name: Lean formalization
+on:
+  push:
+    branches: [main]
+    paths: ["formalization/**", ".github/workflows/lean.yml"]
+  pull_request:
+    branches: [main]
+    paths: ["formalization/**", ".github/workflows/lean.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Lean formalization
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: formalization
+          build-args: "--wfail"
+          use-mathlib-cache: true

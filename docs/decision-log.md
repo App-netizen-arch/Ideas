@@ -55,3 +55,27 @@ New decisions should be appended with date, rationale, affected files, and revie
 - **Risks and limitations:**
 - **Status:** Proposed / Accepted / Rejected / Superseded
 - **Review trigger:**
+
+
+## Phase 0–1 decisions — 2026-12-24
+
+### D-006 — Candidate gap, not broad novelty
+Do not claim three-domain infrastructure coupling is itself new. The candidate applied-method contribution is a reproducible pump-loop baseline separating electrical, hydraulic, thermal, and telemetry/command variables, followed by matched disturbance comparisons. Evidence: phase-0-literature-review.md. Status: accepted for Phases 0–1; widen novelty search before publication.
+
+### D-007 — Provisional demonstrator
+Select one low-voltage DC recirculating water-pump loop. Rationale: independently measurable flow, head, DC input, and temperature. Exact components and numerical limits remain unselected.
+
+### D-008 — Observability versus command authority
+Monitoring/telemetry c_m and command/actuation c_a are distinct. A monitor-only outage does not itself reduce physical service. Revisit if automated control is designed.
+
+### D-009 — Baseline equations
+Use P_e=VI, P_h=Q delta-p, P_loss=P_e-P_h, and a candidate one-node thermal balance. Thermal parameters require calibration.
+
+### D-010 — Python baseline
+Implement electrical, hydraulic, thermal, service, and SI-dimension functions with analytical/numerical benchmarks. Local tests: 15 passed; PR CI is the remote check.
+
+### D-011 — Lean 4 scope
+Formalize SI dimension identities, elementary power/efficiency bounds, service/deficit bounds, thermal equilibrium identity, and monitor-only invariance. Kernel compilation awaits CI.
+
+### D-012 — Physical construction hold
+No numerical safety envelope, hardware approval, assembly, or energising until exact parts/datasheets and a supervised component-specific safety procedure are reviewed.

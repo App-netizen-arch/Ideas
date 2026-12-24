@@ -142,3 +142,10 @@ Do not cause destructive equipment failures. Do not run cyberattacks, malware, p
 - [ ] Recovery is measured consistently.
 - [ ] Results can be compared with Python model outputs.
 - [ ] The apparatus is not represented as proof of global market behaviour.
+
+
+## Phase 0–1 implementation record (24 December 2026)
+
+prototype-selection.md compares the Phase 0 candidates and selects a low-voltage DC recirculating pump loop provisionally. phase-1-system-specification.md defines the boundary and requires flow, corrected pump pressure rise, terminal DC voltage/current, pump/motor temperature, and ambient temperature.
+
+Exact component models and datasheets have not been selected. Therefore no numerical operating envelope or safety approval is claimed. A supervised component-specific hazard review, assembly, calibration, and repeatable baseline measurements are mandatory before the physical Phase 1 gate can pass.

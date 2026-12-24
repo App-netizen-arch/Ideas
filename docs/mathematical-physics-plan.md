@@ -142,3 +142,12 @@ where \(S(t)\) is a clearly defined normalized service measure. The units and in
 - [ ] Parameter sources or estimation methods are documented.
 - [ ] Mathematical proof is not confused with empirical validation.
 - [ ] The model can be falsified by stated observations.
+
+
+## Phase 0–1 implementation record (24 December 2026)
+
+The Phase 0 review, candidate gap, hypotheses, assumptions, and demonstrator comparison are in phase-0-literature-review.md and prototype-selection.md. The Phase 1 boundary, variables, SI units, equations, and limiting cases are in phase-1-system-specification.md.
+
+The initial baseline is a DC-powered recirculating pump. Electrical input, hydraulic output, power difference, and a candidate one-node thermal balance remain dimensionally distinct. Monitoring telemetry is separated from command/actuation.
+
+**Status:** Phase 0 research/documentary gate passed. Phase 1 mathematical specification complete. Hardware build, instrument calibration, and measured apparatus comparison remain open.

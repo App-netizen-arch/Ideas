@@ -58,3 +58,23 @@ Assessing model performance using observations not used for the calibration bein
 | \(L_s\) | Cumulative service deficit | Service fraction × time, if S is normalized |
 
 Do not reuse a symbol with a different meaning in another document without explicitly declaring the change.
+
+
+## Phase 1 baseline notation
+
+| Symbol | Definition | Unit/scale |
+|---|---|---|
+| V, I | DC pump-terminal voltage/current | V, A |
+| P_e | Electrical input, V I | W |
+| Q | Volumetric flow | m^3/s |
+| delta-p_p, H_p | Corrected pump total-pressure rise/head | Pa, m |
+| P_h | Hydraulic output, Q delta-p_p | W |
+| P_loss | P_e-P_h within chosen boundary | W |
+| T_p, T_a | Pump thermal node and ambient absolute temperature | K internally |
+| C_th, G_th | Effective thermal capacitance/conductance | J/K, W/K |
+| beta | Fraction of P_loss into selected thermal node | [0,1] |
+| c_m, c_a | Monitoring/telemetry and command/actuation availability | [0,1] |
+| Q_req, S | Required flow and capped normalized service | m^3/s, [0,1] |
+| L_s | Cumulative service deficit | s |
+
+Monitoring availability and command authority are not interchangeable. If a manually operated pump continues to run while telemetry is absent, monitoring loss is not physical service failure.

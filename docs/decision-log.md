@@ -84,10 +84,10 @@ No numerical safety envelope, hardware approval, assembly, or energising until e
 ### D-013 — Candidate instrument architecture (provisional)
 
 - **Date:** 2026-12-24
-- **Decision:** Record TOPSFLO TL-B10-C12-0905 as the preferred water-compatible pump candidate; screen Honeywell FP5000, MCC USB-1608FS-Plus, INA260, YF-S201, DS18B20, and Pico 2 for measurement and data acquisition.
+- **Decision:** Record TOPSFLO TL-B10-C12-0905 as the preferred water-compatible pump candidate; screen Setra Model 230 (0–10 psid) as the wet/wet differential-pressure candidate, ADS1115/Pico 2 as the low-cost acquisition path, MCC USB-1608FS-Plus as an alternative, plus INA260, YF-S201 and DS18B20.
 - **Rationale:** The candidate system keeps hydraulic, electrical, thermal and monitoring measurements separable, and offers a path to record them through Python.
 - **Evidence considered:** docs/candidate-component-datasheet-review.md; docs/phase-1-candidate-instrumentation-and-bom.md; manufacturer pages/datasheets linked therein.
-- **Risks and limitations:** FP5000 line-pressure zero effect, YF-S201 vendor/accuracy variation, INA260 non-isolation and transient sensitivity, DAQ grounding, Pico 5 V logic level translation, pump start current and fitting compatibility require supplier/supervisor resolution.
+- **Risks and limitations:** Setra order/availability and landed cost, 17-4 PH/Viton media compatibility, line-pressure/thermal uncertainty, YF-S201 vendor/accuracy variation, INA260 non-isolation and transient sensitivity, ADS1115 input protection, Pico 5 V logic-level conversion, pump start current and fitting compatibility require supplier/supervisor resolution.
 - **Status:** Provisional candidate architecture, not approved BOM.
 - **Review trigger:** Controlled datasheet and supplier confirmation; completed instrument compatibility/uncertainty review; supervisor approval.
 

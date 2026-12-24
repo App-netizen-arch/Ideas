@@ -30,7 +30,7 @@ The preferred pump candidate, TOPSFLO TL-B10-C12-0905, lists a maximum static he
 | Wetted sensor material | 17-4 PH stainless steel |
 | Seal material | Viton standard |
 | Process ports | 1/4-18 NPT female |
-| Voltage output | 5 V class; confirm the exact zero/span endpoints for MPN 2301010PD2F2DB on the controlled datasheet |
+| Voltage output | Nominal 0–5 VDC; manufacturer states zero and span factory endpoints within ±25 mV for the 5 VDC output; confirm exact MPN option on controlled order record |
 | Voltage-output supply | 9–30 VDC |
 | Output impedance | 100 Ω |
 | Manifold option | Optional 3- or 5-valve brass manifold |
@@ -45,7 +45,7 @@ The manufacturer specifies pressure media compatible with 17-4 PH stainless stee
 
 **Configuration under review:** `NDW1KF,1AK,2AN,5A,6M,7BA`.
 
-This configuration **is** a valid differential wet/wet FP5000 configuration in Honeywell datasheet 008927, Issue 4. The earlier claim that the FP5000 family does not support wet/wet differential pressure was incorrect and is withdrawn.
+This configuration **is** a valid differential wet/wet FP5000 configuration in Honeywell datasheet 008927, Issue 4. The official UK-hosted Issue 4 copy explicitly lists NDW as Differential, wet/wet and includes a 100 kPa range; one other regional-hosted copy presents a shortened type-code table without NDW. For procurement, use the exact UK Issue 4 code table as the desk-screen source but require written Honeywell/distributor acceptance of the exact order code. The earlier claim that the FP5000 family does not support wet/wet differential pressure was incorrect and is withdrawn.
 
 The manufacturer's nomenclature table decodes it as follows:
 

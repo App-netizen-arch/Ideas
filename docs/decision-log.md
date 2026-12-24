@@ -90,3 +90,11 @@ No numerical safety envelope, hardware approval, assembly, or energising until e
 - **Risks and limitations:** FP5000 line-pressure zero effect, YF-S201 vendor/accuracy variation, INA260 non-isolation and transient sensitivity, DAQ grounding, Pico 5 V logic level translation, pump start current and fitting compatibility require supplier/supervisor resolution.
 - **Status:** Provisional candidate architecture, not approved BOM.
 - **Review trigger:** Controlled datasheet and supplier confirmation; completed instrument compatibility/uncertainty review; supervisor approval.
+
+
+### D-014 — Phase 0–1 software/formal verification result
+
+- **Date:** 2026-12-24
+- **Evidence:** Python workflow run 51549026710 passed 15 tests on Python 3.11 and 3.12. Lean workflow run 51549026698 passed Lean 4.37.1 `lake build --wfail` and audited all 17 theorem declarations; only standard Lean axioms were reported.
+- **Decision:** Mark mathematical/software verification as passed at the tested revision. Do not equate it with physical validation or safety approval.
+- **Open gate:** supplier-frozen parts list, competent supervisor/site risk approval, assembly, sensor calibration, and repeated measured baseline remain incomplete. Phase 2 remains not started under the integrated roadmap gate.

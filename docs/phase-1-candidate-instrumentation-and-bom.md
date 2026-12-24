@@ -107,3 +107,21 @@ The following are explicit hold points, not tasks to guess:
 - only then purchase, assemble and commission.
 
 **This register completes a candidate measurement architecture, not a final approved procurement BOM.** No part has been purchased, calibrated, physically tested, or approved for energising.
+
+## 8. Manufacturer and technical references
+
+These links support the desk-screened specifications above. A live product page is not a substitute for the controlled revision supplied with the exact purchased item.
+
+| Component | Technical source |
+|---|---|
+| TOPSFLO TL-B10 pump | [Manufacturer TL-B10 product page](https://www.topsflo.com/brushless-dc-pump/brushless-dc-pump.html); [manufacturer B10 technical PDF](https://www.topsflo.com/d/files/0710b10-micro-brushless-dc-centrifugal-pump.pdf) |
+| Honeywell FP5000 | [Manufacturer FP5000 datasheet, Issue 4, document 008927](https://prod-edam.honeywell.com/content/dam/honeywell-edam/sps/siot/en-gb/products/test-and-measurement-products/pressure-transducers/general-process/fp5000/documents/sps-siot-t-m-fp5000-pressure-datasheet-008927-1-en-ciid-177979.pdf) |
+| MCC USB-1608FS-Plus | [Digilent/MCC product specifications](https://digilent.com/shop/mcc-usb-1608fs-plus-simultaneous-usb-daq-device/); [MCC Linux Universal Library](https://github.com/mccdaq/uldaq) |
+| INA260 silicon | [Texas Instruments INA260 product page and datasheet](https://www.ti.com/product/INA260); [Adafruit breakout product 4226](https://www.adafruit.com/product/4226) |
+| YF-S201 | [EPH Pakistan YF-S201 listing](https://eph.com.pk/product/water-flow-sensor/); [YF-S201B user guide](https://www.handsontec.com/dataspecs/sensor/Water%20Flow%20Sensor.pdf) |
+| DS18B20 | [Analog Devices DS18B20 product page and datasheet](https://www.analog.com/en/products/DS18B20.html) |
+| Pico 2 / MicroPython | [Raspberry Pi Pico 2 specifications](https://www.raspberrypi.com/products/raspberry-pi-pico-2/); [Raspberry Pi MicroPython documentation](https://www.raspberrypi.com/documentation/microcontrollers/micropython.html); [MicroPython RP2 OneWire reference](https://docs.micropython.org/en/latest/rp2/quickref.html) |
+
+The YF-S201 supplier/vendor descriptions are not uniform: the published accuracy may be ±5% or ±10% depending on the exact variant and supplier. Some product pages label a pressure value as a maximum or proof pressure rather than a continuous working pressure. The project must not use any such value as the permitted system pressure without a controlled specification from the exact supplier. A calibration curve for the exact delivered unit is mandatory.
+
+No local PKR cost estimate is included because the final variants, supply, fittings, and calibration references are not frozen and no current supplier quotations have been obtained. A costed BOM is a procurement step after the engineering hold points close.

@@ -107,3 +107,13 @@ No numerical safety envelope, hardware approval, assembly, or energising until e
 - **Comparison:** Retain Setra Model 230, MPN 2301010PD2F2DB, as the preferred quotation candidate because its stated line-pressure zero effect is substantially smaller; retain Honeywell FP5000 configuration NDW1KF,1AK,2AN,5A,6M,7BA as a valid alternative subject to common-mode-pressure characterization.
 - **Evidence:** docs/pressure-transducer-candidate-review.md; Setra SSP-230 Rev. K; Honeywell 008927 Issue 4; RS and Instrumart public price listings.
 - **Status:** No sensor purchased, installed, or calibrated. Supplier confirmation and site-specific safety review remain mandatory.
+
+
+### D-016 — Final Phase 0–1 CI re-verification after instrument-document correction
+
+- **Date:** 2026-12-24
+- **Verified branch head:** `88e69c2dd8b4c18aeafd859acf4a29b1875cf91d`.
+- **Python evidence:** GitHub Actions run `51550847115` passed all 15 tests on Python 3.11 and Python 3.12.
+- **Lean evidence:** GitHub Actions run `51550847212` passed `lake build --wfail` and the explicit axiom audit. All 17 project theorem declarations were audited; seven have no axioms and ten use only `propext`, `Classical.choice`, and `Quot.sound`. No `sorry` or `admit` proof placeholders were accepted.
+- **Decision:** Mathematical/software Phase 1 verification is passed at this repository revision. The Honeywell FP5000 NDW wet/wet configuration is retained as a valid alternative to the Setra Model 230; neither candidate is purchased or approved for operation.
+- **Open physical gate:** exact supplier-confirmed parts, supervisor/site-specific hazard review, approved safe operating envelope, construction, calibration, synchronization and repeated measured baseline remain incomplete. Phase 2 remains not started.

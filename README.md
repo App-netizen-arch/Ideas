@@ -105,6 +105,6 @@ This repository establishes the programme and development scaffold. It does **no
 | 1 — System definition and baseline | Mathematical specification and Python baseline implemented; physical exit gate pending. See docs/phase-1-system-specification.md and docs/phase-0-1-completion-record.md. |
 | 2–7 | Not started. |
 
-The first system is a low-voltage DC recirculating pump loop. Baseline equations are P_e=VI, P_h=Q delta-p, P_loss=P_e-P_h, and C_th dT_p/dt=beta P_loss-G_th(T_p-T_a). Monitoring telemetry is distinct from command/actuation. Exact component selection, supervised safety review, physical assembly, sensor calibration, and repeated measured baselines remain open. Synthetic tests are not physical validation.
+The first system is a low-voltage DC recirculating pump loop. Baseline equations are P_e=VI, P_h=Q delta-p, P_loss=P_e-P_h, and C_th dT_p/dt=beta P_loss-G_th(T_p-T_a). P_loss is a quasi-steady non-hydraulic residual, not direct calorimetry; beta must be calibrated. Monitoring telemetry is distinct from command/actuation. A provisional candidate instrument architecture and BOM are documented in docs/phase-1-candidate-instrumentation-and-bom.md; supplier confirmation, supervisor review, physical assembly and calibration remain open. Synthetic tests are not physical validation.
 
 Install with python -m pip install -e ".[dev]" and run python -m pytest. The Lean project is in formalization/ and uses Lean 4.37.1 / Mathlib 4.37.1; run lake build there. See the Phase 0–1 completion record for verification limits.

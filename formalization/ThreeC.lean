@@ -118,7 +118,11 @@ def serviceLevel (flow required : ℝ) : ℝ := min (flow/required) 1
 theorem service_level_nonnegative (hFlow : 0 ≤ flow) (hRequired : 0 < required) :
     0 ≤ serviceLevel flow required := by
   unfold serviceLevel
-  exact min_nonneg (div_nonneg hFlow (le_of_lt hRequired)) (by norm_num)
+  rcases le_total (flow / required) 1 with h | h
+  · rw [min_eq_left h]
+    exact div_nonneg hFlow (le_of_lt hRequired)
+  · rw [min_eq_right h]
+    norm_num
 
 theorem service_level_le_one (flow required : ℝ) :
     serviceLevel flow required ≤ 1 := by
@@ -129,7 +133,7 @@ theorem service_level_at_requirement (hRequired : 0 < required) :
     serviceLevel required required = 1 := by
   unfold serviceLevel
   rw [div_self (ne_of_gt hRequired)]
-  rfl
+  exact min_self 1
 
 /-- Rectangle-sum deficit; nonnegative for dt ≥ 0 and every service value ≤ 1. -/
 def sampledServiceDeficit (n : ℕ) (dt : ℝ) (serviceValues : Fin n → ℝ) : ℝ :=

@@ -98,24 +98,48 @@ P_{loss}=P_e-P_h,\qquad \eta_{wire\to water}=\frac{P_h}{P_e}\quad(P_e>0).
 
 A consistent quasi-steady baseline requires 0 <= P_h <= P_e. An observed efficiency above one is an inconsistency to investigate (boundary, units, timing, calibration, or uncertainty), not a value to clip. The residual P_loss is not a direct calorimetric measurement of heat. During startup, shutdown, or changing flow/speed, it can also contain rates of change of stored rotational, magnetic, and fluid energy, as well as unmeasured transfers. Treat it as an effective non-hydraulic residual only under a declared quasi-steady boundary or after adding the relevant storage terms.
 
-### 3.4 Lumped thermal balance
+### 3.4 Lumped thermal balance and identifiable parameterization
 
+The physical balance is
 \[
-C_{th}\frac{dT_p}{dt}
-=\beta P_{loss}-G_{th}(T_p-T_a),
-\quad C_{th}>0,\quad G_{th}>0,\quad 0\le\beta\le1.
+C_{\rm th}\frac{dT_p}{dt}
+=\beta P_{\rm loss}-G_{\rm th}(T_p-T_a),
+\quad C_{\rm th}>0,\quad G_{\rm th}>0,\quad 0\le\beta\le1.
 \]
 
-This is a first-order approximation over a limited operating range. Parameters C_th, G_th, and beta need calibration. Beta is an empirical fraction of the non-hydraulic residual entering the selected thermal node; it is not assumed to be one and is not inferred from the energy difference alone. The model assumes one representative thermal node, measured ambient temperature, effective constant heat conductance, and approximately constant loss partition. Flow-dependent cooling, multiple thermal masses, radiation, changing properties, and sensor lag may require a richer model.
-
-For constant inputs:
-
+For temperature-trajectory calibration, define
 \[
-T_\infty=T_a+\frac{\beta P_{loss}}{G_{th}},\qquad
-T_p(t)=T_\infty+(T_p(t_0)-T_\infty)\exp\left[-\frac{G_{th}}{C_{th}}(t-t_0)\right].
+\theta_1=\frac{\beta}{C_{\rm th}}\quad[\mathrm{K/J}],
+\qquad
+\theta_2=\frac{G_{\rm th}}{C_{\rm th}}\quad[\mathrm{s^{-1}}],
+\]
+so the observation model is
+\[
+\boxed{\frac{dT_p}{dt}=\theta_1P_{\rm loss}-\theta_2(T_p-T_a).}
 \]
 
-Time constant tau=C_th/G_th seconds. This is an analytical software benchmark, not a calibrated pump prediction.
+This is an exact reparameterization of the stated one-node balance, not a new physical law. The two effective coefficients are the quantities that temperature trajectories can identify, subject to sufficiently informative measured inputs and transients.
+
+**Structural identifiability limitation.** For any common scale factor \(\lambda>0\) for which the physical bounds remain satisfied,
+\[
+(C_{\rm th},G_{\rm th},\beta)\mapsto
+(\lambda C_{\rm th},\lambda G_{\rm th},\lambda\beta)
+\]
+leaves both \(\theta_1\) and \(\theta_2\), and therefore the entire temperature differential equation, unchanged. Thus \(C_{\rm th}\), \(G_{\rm th}\), and \(\beta\) are not generally separately identifiable from temperature trajectories alone. The model must be calibrated by fitting \(\theta_1,\theta_2\) directly. The physical triplet must not be fitted as three independent free parameters to the same temperature-only data.
+
+The fitted pair also requires **practical** identifiability. Calibration data must include transients and sufficiently varied \(P_{\rm loss}\) and \(T_a\). At a single steady state, only the equilibrium gain \(\theta_1/\theta_2\) is available; the transient decay is needed to estimate \(\theta_2\) separately. Report the sensitivity/information-matrix rank, conditioning, uncertainty, and correlation of the two fitted coefficients. If the rank is deficient or estimates are too uncertain, report only the identifiable combination and mark a two-parameter calibration inconclusive.
+
+For constant \(P_{\rm loss}\) and \(T_a\), with \(\theta_2>0\):
+\[
+T_\infty=T_a+\frac{\theta_1}{\theta_2}P_{\rm loss},
+\qquad
+T_p(t)=T_\infty+(T_p(t_0)-T_\infty)e^{-\theta_2(t-t_0)}.
+\]
+The time constant is \(\tau=1/\theta_2\). If \(\theta_2=0\), there is no finite equilibrium unless \(\theta_1P_{\rm loss}=0\); with nonzero input the limiting solution is linear in time.
+
+To recover the individual physical quantities, one additional independent scalar constraint is needed, such as a defensible independent measurement of \(C_{\rm th}\). If \(C_{\rm th}\) is independently known, derive \(G_{\rm th}=\theta_2C_{\rm th}\) and \(\beta=\theta_1C_{\rm th}\), and verify \(0\le\beta\le1\). Without such independent evidence, retain \(\theta_1,\theta_2\) as the calibrated parameters and do not claim separate estimates of the physical triplet.
+
+The analytical expression is a software benchmark, not a calibrated pump prediction.
 
 ### 3.5 Service and deficit
 
@@ -155,7 +179,7 @@ The physical service path is operational only when all required series-path comp
 
 ## 7. Parameter provenance
 
-No pump curve, component rating, density correction, thermal parameter, friction factor, or fitting coefficient is fabricated. Record the exact datasheet/source revision. Identify C_th, G_th, and beta from designated calibration runs. Keep separate runs for later held-out evaluation. If the data cannot identify parameters separately, report non-identifiability.
+No pump curve, component rating, density correction, friction factor, or fitting coefficient is fabricated. Record the exact source revision. Fit theta1 and theta2 from designated temperature calibration trajectories, and report local sensitivity rank/conditioning and parameter uncertainty. Do not fit C_th, G_th, and beta as three free parameters from temperature-only observations. Recover any individual physical quantities only when an independent measurement or justified constraint is available. Keep separate runs for held-out evaluation.
 
 ## 8. Candidate instrumentation design
 

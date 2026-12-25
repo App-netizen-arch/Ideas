@@ -18,7 +18,7 @@ A candidate component state is:
 - \(s_i(t)\): normalized service output, bounded between zero and one.
 - \(r_i(t)\): recovery progress or restoration state, with an explicit operational definition.
 
-These are candidate state variables. Their exact definitions, observability, and suitability must be approved in Phase 1. Monitoring availability and command authority may need separate variables if they behave differently.
+These are programme-level candidate variables, not a claim that all five are states in the Phase 1 pump model. Phase 1 instead uses measured dimensional quantities and the normalized service/availability measures in phase-1-system-specification.md. The glossary contains the explicit crosswalk: (e_i) is not consumed electrical power (P_e); generic (c_i) is split into (c_m) and (c_a); (s_i) maps to measured-flow service (S); and (r_i) is deferred to the recovery phase.
 
 ## Phase 0 — Foundations and research gap
 
@@ -26,7 +26,7 @@ These are candidate state variables. Their exact definitions, observability, and
 2. Record each source's bibliographic information, publication date, method, assumptions, system scale, and relevant findings.
 3. Compare existing models by mechanisms represented, temporal resolution, dependency structure, uncertainty treatment, recovery modelling, and validation evidence.
 4. Identify a narrow research gap. Novelty must be established by comparison with literature, not by terminology alone.
-5. Define research questions and falsifiable hypotheses. Example candidate hypothesis: under specified dependency and threshold conditions, a paired disturbance produces greater cumulative service loss than either disturbance applied alone. This is to be tested, not presumed.
+5. Define testable hypotheses with predeclared outcomes and rejection rules. The Phase 0 register now specifies H1 (detectable voltage-to-flow response) and H2 (held-out adequacy of the one-node thermal model). Telemetry invariance is classified as a structural model property, and the compound-interaction index is a diagnostic rather than a directional hypothesis. Numerical tolerances and exact experimental settings must be preregistered before data are examined.
 6. Establish a notation, units, assumptions, and evidence register.
 
 **Phase 0 outputs:** literature review, gap statement, glossary, research questions, candidate hypotheses, scope and assumptions register.

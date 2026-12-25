@@ -97,7 +97,7 @@ See **docs/research-governance.md** and **docs/validation-and-data-plan.md**.
 This repository establishes the programme and development scaffold. It does **not** claim that the coupled theory, simulation, or physical prototype has been completed or validated.
 
 
-## Phase 0–1 status — 24 December 2026
+## Phase 0–1 status — 25 December 2026
 
 | Phase | Status |
 |---|---|

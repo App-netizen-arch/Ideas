@@ -79,7 +79,7 @@ Do not reuse a symbol with a different meaning in another document without expli
 | Q_req, S | Required flow and capped normalized service | m^3/s, [0,1] |
 | L_s | Cumulative service deficit | s |
 
-For rolling-window notation, write (c_m(t;W)) and (c_a(t;W)), with the window (W), sampling schedule, valid-sample rule, command deadline, and verification rule declared. If the relevant denominator is zero, the measure is undefined/N/A, not zero or one. In the Phase 1 manually operated, logger-only baseline, (c_a) is N/A unless a separately defined actuator command path is installed. Monitoring availability and command authority are not interchangeable. If a manually operated pump continues to run while telemetry is absent, monitoring loss is not physical service failure.
+For rolling-window notation, write `c_m(t;W)` and `c_a(t;W)`, with the window `W`, sampling schedule, valid-sample rule, command deadline, and verification rule declared. If the relevant denominator is zero, the measure is undefined/N/A, not zero or one. In the Phase 1 manually operated, logger-only baseline, `c_a` is N/A unless a separately defined actuator command path is installed. Monitoring availability and command authority are not interchangeable. If a manually operated pump continues to run while telemetry is absent, monitoring loss is not physical service failure.
 
 ## Crosswalk: general programme notation to the Phase 1 pump-loop baseline
 
@@ -87,13 +87,13 @@ The earlier symbols describe a possible future multi-component model. They are n
 
 | General symbol | Phase 1 relationship | Important qualification |
 |---|---|---|
-| (e_i(t)) | No direct alias. (a_E) represents normalized available source power; (P_e) is measured consumed electrical input. | Available source power and consumed terminal power are different quantities. Do not substitute one for the other. |
-| (T_i(t)) | (T_p) for the selected pump/motor thermal node; (T_a) is ambient and (T_w) is bulk water. | These are distinct measurement locations/roles, not interchangeable temperatures. |
-| (c_i(t)) | Split into (c_m(t;W)) and (c_a(t;W)). | Monitoring/telemetry and command/actuation use different denominators and can have different operational consequences. |
-| (s_i(t)) | (S(t)=\min(Q/Q_{\rm req},1)). | The Phase 1 service variable is derived from measured flow; raw (Q) is retained. |
-| (r_i(t)) | Not defined in Phase 1. | Recovery-state dynamics belong to the later recovery phase. |
-| (u(t)) | A future exogenous input or disturbance. | The Phase 1 baseline has declared boundary conditions and no imposed disturbance. |
-| (p) | A future model parameter vector; Phase 1 parameters are individually listed in the parameter register. | Each parameter retains its own units, provenance, and identification method. |
-| (A_{ij}) | Future directed, typed dependency relation. | Dependency edges and coupling functions are Phase 2 deliverables, not part of the uncoupled Phase 1 baseline. |
+| `e_i(t)` | No direct alias. `a_E` represents normalized available source power; `P_e` is measured consumed electrical input. | Available source power and consumed terminal power are different quantities. Do not substitute one for the other. |
+| `T_i(t)` | `T_p` for the selected pump/motor thermal node; `T_a` is ambient and `T_w` is bulk water. | These are distinct measurement locations/roles, not interchangeable temperatures. |
+| `c_i(t)` | Split into `c_m(t;W)` and `c_a(t;W)`. | Monitoring/telemetry and command/actuation use different denominators and can have different operational consequences. |
+| `s_i(t)` | `S(t) = min(Q/Q_req, 1)`. | The Phase 1 service variable is derived from measured flow; raw `Q` is retained. |
+| `r_i(t)` | Not defined in Phase 1. | Recovery-state dynamics belong to the later recovery phase. |
+| `u(t)` | A future exogenous input or disturbance. | The Phase 1 baseline has declared boundary conditions and no imposed disturbance. |
+| `p` | A future model parameter vector; Phase 1 parameters are individually listed in the parameter register. | Each parameter retains its own units, provenance, and identification method. |
+| `A_ij` | Future directed, typed dependency relation. | Dependency edges and coupling functions are Phase 2 deliverables, not part of the uncoupled Phase 1 baseline. |
 
 The deterministic series-path logic in Phase 1 is a functional operating rule. It is not a probability-based reliability model and supplies no failure probabilities, MTBF values, or independence assumptions.

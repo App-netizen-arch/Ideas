@@ -161,10 +161,10 @@ Every experiment should record, at minimum:
 - [ ] No result is described as validated without corresponding evidence.
 
 
-## Phase 0–1 implementation record (24 December 2026)
+## Phase 0–1 implementation record (25 December 2026)
 
-The package now includes energy.py, hydraulics.py, thermal.py, metrics.py, and units.py. tests/test_phase01.py checks DC input/energy, pump head/power, Darcy–Weisbach loss, energy consistency, thermal equilibrium, numerical integration versus a closed-form solution, service/deficit bounds, invalid inputs, and SI dimension identities.
+The package includes `energy.py`, `hydraulics.py`, `thermal.py`, `metrics.py`, and `units.py`. The thermal API uses the structurally identifiable observation coefficients `theta_1 = beta/C_th` [K/J] and `theta_2 = G_th/C_th` [1/s]; it does not estimate the three physical parameters independently from temperature-only observations. The test suite covers DC input/energy, pump head/power, Darcy–Weisbach loss, energy consistency, thermal equilibrium, numerical integration versus the closed-form solution, service/deficit bounds, invalid inputs, SI dimensions, and thermal parameter-scaling invariance.
 
-Data contracts and software boundaries are documented in python-architecture-phase-0-1.md, with the parameter register and JSON schemas in data/metadata/. No Phase 2 coupling or cascade model has been added.
+Data contracts and software boundaries are documented in `python-architecture-phase-0-1.md`, with the parameter register and JSON schemas in `data/metadata/`. No Phase 2 coupling or cascade model has been added.
 
-**Local verification:** 15 tests passed, Python compilation passed, and both JSON Schemas passed Draft 2020-12 meta-schema validation. Remote CI is the next check.
+**Remote verification:** GitHub Actions run `51729162148` passed 16 tests on Python 3.11 and 16 tests on Python 3.12. The independently versioned executable-code revision is recorded in `docs/phase-0-1-completion-record.md`. These software checks do not constitute empirical calibration or physical validation.

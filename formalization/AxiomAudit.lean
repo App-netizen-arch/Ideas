@@ -21,4 +21,5 @@ import ThreeC
 #print axioms ThreeC.thermal_rate_in_identifiable_parameter_form
 #print axioms ThreeC.thermal_theta1_invariant_under_common_scaling
 #print axioms ThreeC.thermal_theta2_invariant_under_common_scaling
+#print axioms ThreeC.thermal_rate_invariant_under_common_scaling
 #print axioms ThreeC.monitor_only_telemetry_does_not_change_service

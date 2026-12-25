@@ -28,13 +28,31 @@ If a manually operated pump continues to run while a logger is unavailable, tele
 | G_th | Effective thermal conductance to ambient | W/K |
 | beta | Fraction of P_loss entering selected thermal node | dimensionless, [0,1] |
 | a_E | Available electrical power divided by a declared reference, capped at 1 | dimensionless |
-| c_m | Monitoring/telemetry availability | [0,1] |
-| c_a | Command/actuation availability | [0,1] |
+| c_m(t;W) | Valid received scheduled telemetry samples / scheduled samples in window W | [0,1] or N/A |
+| c_a(t;W) | Successfully executed and verified actuator commands / valid commands issued in window W | [0,1] or N/A |
 | Q_req | Declared required flow | m^3/s |
 | S=min(Q/Q_req,1) | Normalized service; raw Q is retained | [0,1] |
 | L_s=integral(1-S)dt | Cumulative service deficit | s |
 
 Temperature is stored internally in kelvin: T_K=T_C+273.15. Temperature differences have the same numeric magnitude in kelvin and Celsius. Measure T_w to document the fluid state used for the density value rho(T_w); the baseline may use a constant reference density only when the measured temperature variation justifies that approximation. T_w is not an additional thermal state in the candidate one-node pump-surface model.
+
+### Operational definition of availability measures
+
+The availability measures are finite-window functional ratios, not instantaneous failure probabilities.
+
+For a declared window (W_k=[t_k,t_k+Delta t)), define
+[
+c_{m,k}=rac{N_{mathrm{valid telemetry},k}}{N_{mathrm{scheduled telemetry},k}}.
+]
+A telemetry sample counts as valid only if it is received within the preregistered lateness allowance and passes the declared channel, timestamp, range, and quality checks. The sampling schedule and lateness allowance must be recorded. If no samples were scheduled in the window, (c_{m,k}) is undefined/N/A. A rolling representation (c_m(t;W)) uses the same rule over the declared trailing window (W).
+
+For the command path, define
+[
+c_{a,k}=rac{N_{mathrm{successful verified commands},k}}{N_{mathrm{valid commands issued},k}}.
+]
+A command counts as successful only when the specified actuator reaches the requested state within the preregistered deadline and that state is confirmed by an independent status or measurement channel. The command types, actuator, deadline, verification channel, and window must be recorded. If no valid commands were issued, (c_{a,k}) is undefined/N/A. In the manually operated Phase 1 baseline, where the logger has no authority over the pump, (c_a) is N/A; it must not be silently assigned 1.
+
+These measures describe observed functional availability over the stated window. They are not component reliability probabilities.
 
 ## 3. Baseline equations
 
@@ -107,7 +125,7 @@ S is dimensionless; L_s has units of time. Compare scenarios using the same decl
 
 ## 4. Deterministic component logic
 
-The physical service path is operational only when all required series-path components (supply, pump, hydraulic path) are operational. This is logical bookkeeping, not a probabilistic reliability model. Do not multiply component reliability probabilities without justified independence. Monitor-only telemetry is not part of the physical series path.
+The physical service path is operational only when all required series-path components (supply, pump, hydraulic path) are operational. This is deterministic functional-availability bookkeeping, not a probabilistic reliability model. A probability such as (R(t)=P\{\text{component operates throughout }[0,t]\}), a failure rate, or an MTBF requires an appropriate stochastic model and defensible lifetime/failure data; none is estimated in Phase 1. Do not multiply component reliability probabilities without justified independence. Monitor-only telemetry is not part of the physical series path.
 
 ## 5. Boundary conditions
 

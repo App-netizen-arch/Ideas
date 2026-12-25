@@ -18,7 +18,7 @@ A candidate component state is:
 - \(s_i(t)\): normalized service output, bounded between zero and one.
 - \(r_i(t)\): recovery progress or restoration state, with an explicit operational definition.
 
-These are programme-level candidate variables, not a claim that all five are states in the Phase 1 pump model. Phase 1 instead uses measured dimensional quantities and the normalized service/availability measures in phase-1-system-specification.md. The glossary contains the explicit crosswalk: (e_i) is not consumed electrical power (P_e); generic (c_i) is split into (c_m) and (c_a); (s_i) maps to measured-flow service (S); and (r_i) is deferred to the recovery phase.
+These are programme-level candidate variables, not a claim that all five are states in the Phase 1 pump model. Phase 1 instead uses measured dimensional quantities and the normalized service/availability measures in phase-1-system-specification.md. The glossary contains the explicit crosswalk: `e_i` is not consumed electrical power `P_e`; generic `c_i` is split into `c_m` and `c_a`; `s_i` maps to measured-flow service `S`; and `r_i` is deferred to the recovery phase.
 
 ## Phase 0 — Foundations and research gap
 

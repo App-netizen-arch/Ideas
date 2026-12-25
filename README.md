@@ -94,7 +94,7 @@ See **docs/research-governance.md** and **docs/validation-and-data-plan.md**.
 
 ## Current status
 
-This repository establishes the programme and development scaffold. It does **not** claim that the coupled theory, simulation, or physical prototype has been completed or validated.
+This repository establishes the research programme and implements the Phase 0–1 component-level mathematical/software baseline. It does **not** claim that the coupled 3C theory, cross-domain/cascade simulation, or physical prototype has been completed or empirically validated. The Phase 1 numerical baseline has not yet been calibrated against a physical apparatus.
 
 
 ## Phase 0–1 status — 25 December 2026

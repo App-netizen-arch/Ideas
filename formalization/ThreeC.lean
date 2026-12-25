@@ -217,6 +217,32 @@ theorem thermal_theta2_invariant_under_common_scaling
   field_simp [hC, hScale]
   ring
 
+
+theorem thermal_rate_invariant_under_common_scaling
+    (C G beta scale lossPower temperature ambient : ℝ)
+    (hC : C ≠ 0) (hScale : scale ≠ 0) :
+    thermalRate (scale * C) (scale * G) (scale * beta)
+        lossPower temperature ambient =
+      thermalRate C G beta lossPower temperature ambient := by
+  have hScaledC : scale * C ≠ 0 := mul_ne_zero hScale hC
+  have h1 := thermal_theta1_invariant_under_common_scaling C beta scale hC hScale
+  have h2 := thermal_theta2_invariant_under_common_scaling C G scale hC hScale
+  calc
+    thermalRate (scale * C) (scale * G) (scale * beta)
+        lossPower temperature ambient =
+      identifiableThermalRate
+        (thermalTheta1 (scale * C) (scale * beta)
+        ) (thermalTheta2 (scale * C) (scale * G))
+        lossPower temperature ambient :=
+      thermal_rate_in_identifiable_parameter_form
+        (scale * C) (scale * G) (scale * beta)
+        lossPower temperature ambient hScaledC
+    _ = identifiableThermalRate (thermalTheta1 C beta) (thermalTheta2 C G)
+          lossPower temperature ambient := by rw [h1, h2]
+    _ = thermalRate C G beta lossPower temperature ambient :=
+      (thermal_rate_in_identifiable_parameter_form
+        C G beta lossPower temperature ambient hC).symm
+
 /-- Monitor-only status does not enter manually operated physical service. -/
 def monitorOnlyService (flow required : ℝ) (_monitorAvailable : ℝ) : ℝ :=
   serviceLevel flow required

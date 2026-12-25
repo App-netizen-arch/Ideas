@@ -1,50 +1,54 @@
-# Phase 0–1 completion and independent-review response
+# Phase 0–1 mathematical–physics completion and review-response record
 
 **Repository:** App-netizen-arch/Ideas  
 **Pull request:** #1 — open and unmerged  
-**Branch:** `research/phase-0-1-foundations`  
-**Revision recorded before this review response:** `bd9511031f77db63a91f31fa9e4f56cf0edb306c`
+**Branch:** \`research/phase-0-1-foundations\`  
+**Pre-correction revision:** \`87aa824b42d9ec653911213a5e820b0b1014308e\`
 
-## Phase 0 — foundations
+## Latest pre-correction verification
 
-The focused scoping review, literature map, candidate research gap, six research questions, assumptions register, glossary, and demonstrator comparison are documented. The literature review is explicitly non-exhaustive and makes no first-of-its-kind claim.
+The 25 December 2026 GitHub Actions runs were checked:
+- Python run \`51722092163\`: Python 3.11 and 3.12 jobs succeeded; each log reports 15 tests passed.
+- Lean run \`51722092216\`: Lean 4.37.1 / Mathlib 4.37.1 build and the 17-theorem axiom audit succeeded. The audit reports seven declarations without axioms and ten using only \`propext\`, \`Classical.choice\`, and \`Quot.sound\`.
 
-The independent review correctly identified that the earlier H1–H4 register did not contain four falsifiable empirical hypotheses. The register has been revised:
-- H1 now has a primary endpoint (steady-state flow under two declared DC voltage setpoints), a predeclared minimum relevant effect, and support/rejection/inconclusive rules.
-- H2 now tests held-out predictive adequacy of the one-node thermal model, with separate calibration and held-out data and predeclared RMSE/bias tolerances.
-- Monitor-only telemetry invariance is classified as a structural model property, not an independent empirical hypothesis.
-- The compound interaction `I_{AB}` is retained as a diagnostic whose sign and uncertainty are experimental results, not as a hypothesis that permits every possible outcome.
+These runs verify the pre-correction executable source at revision \`87aa824b42d9ec653911213a5e820b0b1014308e\`.
 
-The exact numerical thresholds and experimental settings for H1/H2 remain a preregistration hold point until the instruments and operating limits are fixed. The scoping/documentary gate is passed; publication-level novelty is not established by this focused review.
+## Independent-review finding: structural thermal identifiability
 
-## Phase 1 — mathematical and software baseline
+The review correctly identified that temperature trajectories do not generally identify \(C_{\rm th}\), \(G_{\rm th}\), and \(\beta\) individually. The equation
+\[
+C_{\rm th}\dot T_p=\beta P_{\rm loss}-G_{\rm th}(T_p-T_a)
+\]
+depends on the two ratios
+\[
+\theta_1=\beta/C_{\rm th},\qquad \theta_2=G_{\rm th}/C_{\rm th}.
+\]
+A common positive scaling of all three physical parameters leaves both ratios and the complete temperature ODE unchanged, provided the physical bounds remain satisfied.
 
-The low-voltage DC pump-loop boundary, dimensional variable register, electrical input, hydraulic output, Darcy–Weisbach system-loss representation, quasi-steady non-hydraulic residual, candidate lumped thermal balance, normalized flow service, and cumulative service deficit are specified.
+## Mathematical correction applied
 
-The residual `P_{\rm loss}=P_e-P_h` is explicitly not a direct calorimetric measurement. The candidate thermal parameters require calibration. The Python implementation and Lean formalization verify the encoded mathematical/software properties; they do not establish empirical accuracy for a real pump.
+The model is now written in identifiable coordinates:
+\[
+\dot T_p=\theta_1P_{\rm loss}-\theta_2(T_p-T_a),
+\qquad \theta_1\ge0,\quad\theta_2>0.
+\]
+The constant-input equilibrium is \(T_\infty=T_a+(\theta_1/\theta_2)P_{\rm loss}\), and the decay time constant is \(\tau=1/\theta_2\).
 
-The independent review also identified missing precision in the availability notation and crosswalk. The system specification and glossary now define `c_m` as a finite-window valid-telemetry ratio and `c_a` as a finite-window verified-command success ratio. Zero-denominator windows are N/A. In the current manually operated, logger-only baseline, `c_a` is N/A. The older programme symbols are explicitly mapped to, or distinguished from, Phase 1 quantities.
+H2 now requires direct fitting of \(\theta_1,\theta_2\), independent held-out prediction, and a practical-identifiability check using the rank/conditioning and uncertainty of the sensitivity/information matrix. It warns that equilibrium-only data generally identify only \(\theta_1/\theta_2\); informative transient data are needed to estimate both coefficients.
 
-The current component-path rule is deterministic functional-availability logic, not a probabilistic reliability model. The roadmap now states that failure probabilities, MTBF, and system reliability require a separately justified stochastic model and failure/lifetime evidence.
+The physical quantities \(C_{\rm th}\), \(G_{\rm th}\), and \(\beta\) are not reported as separately calibrated from temperature alone. If \(C_{\rm th}\) is independently measured or constrained, the other two may be derived as \(G_{\rm th}=\theta_2C_{\rm th}\) and \(\beta=\theta_1C_{\rm th}\), subject to the physical bound on beta.
 
-## Verification evidence on the pre-review-response code revision
+## Implementation changes
 
-At `bd9511031f77db63a91f31fa9e4f56cf0edb306c`, the following GitHub Actions workflows completed successfully:
-- Python workflow run `51551285799`: Python 3.11 and 3.12 jobs succeeded; the recorded suite contains 15 tests per environment.
-- Lean workflow run `51551285785`: Lean 4.37.1 / Mathlib 4.37.1 build and explicit axiom audit succeeded. All 17 project theorem declarations were audited; seven report no axioms and ten use only the standard `propext`, `Classical.choice`, and `Quot.sound` axioms. The audit rejects `sorry` and `admit` placeholders.
+- Python thermal functions now accept \(\theta_1,\theta_2\) directly.
+- A conversion helper maps an independently established physical triplet to effective coefficients for forward prediction only; it is explicitly not a temperature-only estimator.
+- Python tests include the two parameter sets from the review and verify that their predicted temperature trajectories are identical.
+- The dimension audit now includes K/J for \(\theta_1\) and 1/s for \(\theta_2\).
+- Lean formalization now includes the new dimensions, the exact reparameterization identity, and scaling invariance of both identifiable ratios.
+- The Lean axiom audit's expected declaration count has been updated accordingly.
 
-These CI results are tied to the stated code revision. Documentation-only review corrections do not change the Python or Lean source; post-correction workflow status is recorded separately in the pull request and repository Actions.
+## Scope and limitations
 
-## Explicit non-completions
+This record concerns only the mathematical–physics model and its Python/Lean representation. It does not claim empirical thermal calibration, physical validation, or a completed coupled 3C theory. The exact-input thermal model remains a candidate lumped approximation whose adequacy must be tested against held-out observations. Practical identifiability is a data-design and inference question in addition to structural identifiability.
 
-- No hardware was purchased, assembled, pressurised, or energised.
-- The candidate BOM is not supplier-frozen and is not an approved procurement list.
-- No competent supervisor has approved a site-specific numerical operating envelope or construction procedure.
-- No instrument calibration was performed.
-- No measured baseline dataset exists.
-- No empirical validation of the physical pump model is claimed.
-- Phase 2 has not started.
-
-## Exit decision
-
-The Phase 0 scoping/documentary gate and Phase 1 mathematical/software verification milestone are passed within the stated limits. The numerical experiment preregistration, physical engineering approval, procurement, construction, calibration, and repeated measured baseline remain open gates. The integrated physical Phase 1 exit gate is therefore not passed.
+The correction is committed to the PR branch. The new Python and Lean CI results must be checked at the resulting branch head before the mathematical–physics correction is marked fully verified.

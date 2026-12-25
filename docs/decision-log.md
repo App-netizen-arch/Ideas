@@ -146,3 +146,13 @@ No numerical safety envelope, hardware approval, assembly, or energising until e
 - **Practical identifiability:** Require transient calibration data, sufficient input variation, and a rank/conditioning plus uncertainty report for the two-parameter sensitivity/information matrix. Equilibrium-only observations generally identify only \(\theta_1/\theta_2\).
 - **Affected mathematical/software files:** \`docs/phase-0-literature-review.md\`, \`docs/phase-1-system-specification.md\`, \`docs/glossary.md\`, \`docs/mathematical-physics-plan.md\`, \`docs/python-architecture-phase-0-1.md\`, \`data/metadata/parameter-register.csv\`, \`src/threec/thermal.py\`, \`src/threec/units.py\`, \`tests/test_phase01.py\`, \`formalization/ThreeC.lean\`, \`formalization/AxiomAudit.lean\`, and \`.github/workflows/lean.yml\`.
 - **Status:** Applied to the mathematical–physics specification and code; final CI verification pending.
+
+
+### D-020 — CI verification of identifiable thermal-coordinate correction
+
+- **Date:** 2026-12-25
+- **Verified executable-code revision:** \`ad805142ddc013a6f78a40e0d810db44f2700d75\`.
+- **Python Actions:** run \`51729162148\`; 16/16 tests passed on Python 3.11 and 16/16 passed on Python 3.12.
+- **Lean Actions:** run \`51729162142\`; Lean 4.37.1 \`lake build --wfail\` passed and all 23 project theorem declarations were audited. Nine declare no axioms; fourteen use only \`propext\`, \`Classical.choice\`, and \`Quot.sound\`. No \`sorry\` or \`admit\` placeholders were accepted.
+- **Decision:** mark the structural thermal reparameterization and its Python/Lean implementation verified at the stated revision. H2 must still be tested against informative experimental data; software tests do not validate the thermal approximation empirically.
+- **Status:** CI verified for the mathematical–physics code revision. PR #1 remains open and unmerged.

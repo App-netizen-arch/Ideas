@@ -36,7 +36,7 @@ These are programme-level candidate variables, not a claim that all five are sta
 1. Draw the system boundary and identify components, inputs, outputs, storage, losses, controls, and environmental conditions.
 2. Define dimensional variables and normalized state variables separately.
 3. Write an energy balance appropriate to each component. A generic starting point is stored-energy rate equals energy input minus output and losses; the specific balance must follow the selected equipment.
-4. For a lumped thermal component, assess whether a relation of the form \(C_{th}\,dT/dt = Q_{in}-Q_{out}\) is adequate. Define thermal capacitance, heat flows, and assumptions before use.
+4. For a lumped thermal component, assess whether a relation of the form \(C_{th}\,dT/dt = Q_{in}-Q_{out}\) is adequate. For the candidate one-node model, fit the structurally identifiable ratios \(\theta_1=\beta/C_{th}\) and \(\theta_2=G_{th}/C_{th}\) directly from temperature trajectories; do not infer the three physical parameters independently without an external constraint. Define thermal capacitance, heat flows, and assumptions before use.
 5. Define pump/process service using measurable output, such as flow rate over a stated interval, rather than an unobserved abstract score.
 6. Define component operating limits using manufacturer specifications and safe test limits.
 7. Check all equations dimensionally and verify conservation and physically meaningful limiting cases.

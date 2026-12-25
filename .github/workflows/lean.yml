@@ -57,8 +57,8 @@ jobs:
               unexpected = [name for name in names if name not in allowed]
               if unexpected:
                   failures.append((line, unexpected))
-          if audited != 17:
-              raise SystemExit(f"Expected 17 audited theorem declarations, found {audited}.")
+          if audited != 22:
+              raise SystemExit(f"Expected 22 audited theorem declarations, found {audited}.")
           if failures:
               for line, unexpected in failures:
                   print(f"Unexpected axioms {unexpected}: {line}")

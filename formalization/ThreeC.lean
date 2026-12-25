@@ -54,6 +54,8 @@ def energy : Dim := ⟨1,2,-2,0,0⟩
 def heatCapacity : Dim := ⟨1,2,-2,-1,0⟩
 def thermalConductance : Dim := ⟨1,2,-3,-1,0⟩
 def temperatureRate : Dim := ⟨0,0,-1,1,0⟩
+def thermalPowerGain : Dim := ⟨-1,-2,2,1,0⟩
+def inverseTime : Dim := ⟨0,0,-1,0,0⟩
 end Dimension
 
 theorem voltage_times_current_is_power :
@@ -77,6 +79,12 @@ theorem power_over_temperature_is_thermal_conductance :
 
 theorem power_over_heat_capacity_is_temperature_rate :
     Dimension.power - Dimension.heatCapacity = Dimension.temperatureRate := by decide
+
+theorem temperature_over_energy_is_thermal_power_gain :
+    Dimension.temperature - Dimension.energy = Dimension.thermalPowerGain := by decide
+
+theorem thermal_conductance_over_heat_capacity_is_inverse_time :
+    Dimension.thermalConductance - Dimension.heatCapacity = Dimension.inverseTime := by decide
 
 /-- Multiplication adds dimensions; division subtracts dimensions. -/
 def qMul {d₁ d₂ : Dim} (x : Quantity d₁) (y : Quantity d₂) :
@@ -173,6 +181,40 @@ theorem thermal_rhs_zero_at_equilibrium
       (thermalEquilibrium ambient beta lossPower G) ambient = 0 := by
   unfold thermalRate thermalEquilibrium
   field_simp [hC,hG]
+  ring
+
+/-- Effective heating coefficient theta_1 = beta / C_th. -/
+def thermalTheta1 (C beta : ℝ) : ℝ := beta / C
+
+/-- Effective decay coefficient theta_2 = G_th / C_th. -/
+def thermalTheta2 (C G : ℝ) : ℝ := G / C
+
+/-- Thermal ODE written in temperature-observation coordinates. -/
+def identifiableThermalRate
+    (theta1 theta2 lossPower temperature ambient : ℝ) : ℝ :=
+  theta1 * lossPower - theta2 * (temperature - ambient)
+
+theorem thermal_rate_in_identifiable_parameter_form
+    (C G beta lossPower temperature ambient : ℝ) (hC : C ≠ 0) :
+    thermalRate C G beta lossPower temperature ambient =
+      identifiableThermalRate (thermalTheta1 C beta) (thermalTheta2 C G)
+        lossPower temperature ambient := by
+  unfold thermalRate identifiableThermalRate thermalTheta1 thermalTheta2
+  field_simp [hC]
+  ring
+
+theorem thermal_theta1_invariant_under_common_scaling
+    (C beta scale : ℝ) (hC : C ≠ 0) (hScale : scale ≠ 0) :
+    thermalTheta1 (scale * C) (scale * beta) = thermalTheta1 C beta := by
+  unfold thermalTheta1
+  field_simp [hC, hScale]
+  ring
+
+theorem thermal_theta2_invariant_under_common_scaling
+    (C G scale : ℝ) (hC : C ≠ 0) (hScale : scale ≠ 0) :
+    thermalTheta2 (scale * C) (scale * G) = thermalTheta2 C G := by
+  unfold thermalTheta2
+  field_simp [hC, hScale]
   ring
 
 /-- Monitor-only status does not enter manually operated physical service. -/

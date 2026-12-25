@@ -24,9 +24,11 @@ If a manually operated pump continues to run while a logger is unavailable, tele
 | P_h=Q Δp_p=rho g Q H_p | Useful hydraulic output power | W |
 | P_loss=P_e-P_h | Non-hydraulic power difference across chosen boundary | W |
 | T_p, T_a, T_w | Pump/motor thermal-node, ambient, and bulk-water absolute temperatures | K internally |
-| C_th | Effective lumped thermal capacitance | J/K |
-| G_th | Effective thermal conductance to ambient | W/K |
-| beta | Fraction of P_loss entering selected thermal node | dimensionless, [0,1] |
+| C_th | Physical lumped thermal capacitance; requires an independent measurement/constraint for separate estimation | J/K |
+| G_th | Physical thermal conductance; not separately identified from temperature alone | W/K |
+| beta | Physical loss-power fraction; not separately identified from temperature alone | dimensionless, [0,1] |
+| theta_1=beta/C_th | Effective heating coefficient fitted from temperature trajectories | K/J |
+| theta_2=G_th/C_th | Effective thermal decay coefficient fitted from transient trajectories | 1/s |
 | a_E | Available electrical power divided by a declared reference, capped at 1 | dimensionless |
 | c_m(t;W) | Valid received scheduled telemetry samples / scheduled samples in window W | [0,1] or N/A |
 | c_a(t;W) | Successfully executed and verified actuator commands / valid commands issued in window W | [0,1] or N/A |

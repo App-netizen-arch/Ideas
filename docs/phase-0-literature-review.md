@@ -1,6 +1,7 @@
 # Phase 0 — Focused Literature Review and Research-Gap Assessment
 
 **Review date:** 24 December 2026  
+**Hypothesis-register refinement:** 25 December 2026, following independent review.  
 **Review type:** Focused scoping review, not a PRISMA systematic review or exhaustive novelty search.
 
 ## 1. Review question

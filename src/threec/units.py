@@ -27,4 +27,6 @@ POWER=Dimension(mass=1,length=2,time=-3)
 ENERGY=Dimension(mass=1,length=2,time=-2)
 HEAT_CAPACITANCE=Dimension(mass=1,length=2,time=-2,temperature=-1)
 THERMAL_CONDUCTANCE=Dimension(mass=1,length=2,time=-3,temperature=-1)
+THERMAL_POWER_GAIN=Dimension(mass=-1,length=-2,time=2,temperature=1)  # K/J
+INVERSE_TIME=Dimension(time=-1)  # 1/s
 TEMPERATURE_RATE=Dimension(temperature=1,time=-1)

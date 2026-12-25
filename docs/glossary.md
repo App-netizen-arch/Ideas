@@ -72,7 +72,9 @@ Do not reuse a symbol with a different meaning in another document without expli
 | P_loss | P_e-P_h within chosen boundary | W |
 | T_p, T_a | Pump thermal node and ambient absolute temperature | K internally |
 | C_th, G_th | Effective thermal capacitance/conductance | J/K, W/K |
-| beta | Fraction of P_loss into selected thermal node | [0,1] |
+| beta | Fraction of P_loss into selected thermal node; not separately identified by temperature-only calibration | [0,1] |
+| theta_1 | beta/C_th, effective heating coefficient fitted from temperature trajectories | K/J |
+| theta_2 | G_th/C_th, effective thermal decay coefficient fitted from temperature trajectories | 1/s |
 | a_E | Available electrical source power divided by a declared reference, capped at 1 | [0,1] |
 | c_m | Valid received scheduled telemetry samples divided by scheduled samples in a declared window | [0,1] or N/A |
 | c_a | Successfully executed and verified actuator commands divided by valid commands issued in a declared window | [0,1] or N/A |

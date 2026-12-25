@@ -7,6 +7,8 @@ import ThreeC
 #print axioms ThreeC.energy_over_temperature_is_heat_capacity
 #print axioms ThreeC.power_over_temperature_is_thermal_conductance
 #print axioms ThreeC.power_over_heat_capacity_is_temperature_rate
+#print axioms ThreeC.temperature_over_energy_is_thermal_power_gain
+#print axioms ThreeC.thermal_conductance_over_heat_capacity_is_inverse_time
 #print axioms ThreeC.dc_input_power_nonnegative
 #print axioms ThreeC.hydraulic_power_nonnegative
 #print axioms ThreeC.loss_power_nonnegative
@@ -16,4 +18,7 @@ import ThreeC
 #print axioms ThreeC.service_level_at_requirement
 #print axioms ThreeC.trapezoidal_service_deficit_nonnegative
 #print axioms ThreeC.thermal_rhs_zero_at_equilibrium
+#print axioms ThreeC.thermal_rate_in_identifiable_parameter_form
+#print axioms ThreeC.thermal_theta1_invariant_under_common_scaling
+#print axioms ThreeC.thermal_theta2_invariant_under_common_scaling
 #print axioms ThreeC.monitor_only_telemetry_does_not_change_service

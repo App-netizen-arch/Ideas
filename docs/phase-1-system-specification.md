@@ -40,17 +40,21 @@ Temperature is stored internally in kelvin: T_K=T_C+273.15. Temperature differen
 
 The availability measures are finite-window functional ratios, not instantaneous failure probabilities.
 
-For a declared window (W_k=[t_k,t_k+Delta t)), define
-[
-c_{m,k}=rac{N_{mathrm{valid telemetry},k}}{N_{mathrm{scheduled telemetry},k}}.
-]
-A telemetry sample counts as valid only if it is received within the preregistered lateness allowance and passes the declared channel, timestamp, range, and quality checks. The sampling schedule and lateness allowance must be recorded. If no samples were scheduled in the window, (c_{m,k}) is undefined/N/A. A rolling representation (c_m(t;W)) uses the same rule over the declared trailing window (W).
+For a declared window `W_k = [t_k, t_k + Delta t)`, define the finite-window ratio:
 
-For the command path, define
-[
-c_{a,k}=rac{N_{mathrm{successful verified commands},k}}{N_{mathrm{valid commands issued},k}}.
-]
-A command counts as successful only when the specified actuator reaches the requested state within the preregistered deadline and that state is confirmed by an independent status or measurement channel. The command types, actuator, deadline, verification channel, and window must be recorded. If no valid commands were issued, (c_{a,k}) is undefined/N/A. In the manually operated Phase 1 baseline, where the logger has no authority over the pump, (c_a) is N/A; it must not be silently assigned 1.
+```
+c_m,k = N_valid_telemetry,k / N_scheduled_telemetry,k
+```
+
+A telemetry sample counts as valid only if it is received within the preregistered lateness allowance and passes the declared channel, timestamp, range, and quality checks. The sampling schedule and lateness allowance must be recorded. If no samples were scheduled in the window, `c_m,k` is undefined/N/A. A rolling representation `c_m(t;W)` uses the same rule over the declared trailing window `W`.
+
+For the command path, define:
+
+```
+c_a,k = N_successfully_verified_commands,k / N_valid_commands_issued,k
+```
+
+A command counts as successful only when the specified actuator reaches the requested state within the preregistered deadline and that state is confirmed by an independent status or measurement channel. The command types, actuator, deadline, verification channel, and window must be recorded. If no valid commands were issued, `c_a,k` is undefined/N/A. In the manually operated Phase 1 baseline, where the logger has no authority over the pump, `c_a` is N/A; it must not be silently assigned 1.
 
 These measures describe observed functional availability over the stated window. They are not component reliability probabilities.
 

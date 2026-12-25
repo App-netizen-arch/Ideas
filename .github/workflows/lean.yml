@@ -1,0 +1,67 @@
+name: Lean formalization
+on:
+  push:
+    branches: [main]
+    paths: ["formalization/**", ".github/workflows/lean.yml"]
+  pull_request:
+    branches: [main]
+    paths: ["formalization/**", ".github/workflows/lean.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and check Lean formalization
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: formalization
+          build: true
+          build-args: "--wfail"
+          use-mathlib-cache: true
+      - name: Audit axioms used by project theorems
+        working-directory: formalization
+        shell: bash
+        run: |
+          set -euo pipefail
+          if grep -nE '(^|[^[:alnum:]_])(sorry|admit)([^[:alnum:]_]|$)' ThreeC.lean; then
+            echo "Forbidden proof placeholder found."
+            exit 1
+          fi
+          lake env lean AxiomAudit.lean | tee axiom-audit.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          lines = Path("axiom-audit.log").read_text().splitlines()
+          failures = []
+          audited = 0
+          for line in lines:
+              if not line.startswith("'ThreeC."):
+                  continue
+              if "does not depend on any axioms" in line:
+                  audited += 1
+                  continue
+              if "depends on axioms:" not in line:
+                  continue
+              audited += 1
+              payload = line.split("depends on axioms:", 1)[1].strip()
+              names = re.findall(r"[A-Za-z_][A-Za-z0-9_.']*", payload)
+              unexpected = [name for name in names if name not in allowed]
+              if unexpected:
+                  failures.append((line, unexpected))
+          if audited != 23:
+              raise SystemExit(f"Expected 23 audited theorem declarations, found {audited}.")
+          if failures:
+              for line, unexpected in failures:
+                  print(f"Unexpected axioms {unexpected}: {line}")
+              raise SystemExit(1)
+          print(f"Audited all {audited} theorem declarations; only the standard allowed axioms occur.")
+          PY

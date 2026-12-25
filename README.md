@@ -2,7 +2,7 @@
 
 **Working title:** Coupled Energy–CCIS Risk (3C Cascading Risk)  
 **Repository:** https://github.com/App-netizen-arch/Ideas  
-**Status:** Research foundations and project scaffolding  
+**Status:** Phase 0–1 mathematical/software baseline implemented; coupled 3C model and physical validation pending  
 **Primary implementation language:** Python
 
 ## Research purpose
@@ -75,7 +75,7 @@ Recommended setup:
 2. Install the project in editable mode with **python -m pip install -e ".[dev]"**.
 3. Run the test suite with **python -m pytest**.
 
-The initial package is deliberately a scaffold. The scientific equations and simulation behaviour will be added only after their definitions and assumptions are approved in the relevant research phases.
+The Python package began as a scaffold and now implements the approved Phase 1 electrical, hydraulic, thermal, service, and dimensional baselines. It does not yet implement Phase 2 cross-domain coupling, dependency networks, or cascading dynamics; those will be added only after their mathematical definitions and assumptions are approved.
 
 ## Repository layout
 
@@ -94,4 +94,17 @@ See **docs/research-governance.md** and **docs/validation-and-data-plan.md**.
 
 ## Current status
 
-This repository establishes the programme and development scaffold. It does **not** claim that the coupled theory, simulation, or physical prototype has been completed or validated.
+This repository establishes the research programme and implements the Phase 0–1 component-level mathematical/software baseline. It does **not** claim that the coupled 3C theory, cross-domain/cascade simulation, or physical prototype has been completed or empirically validated. The Phase 1 numerical baseline has not yet been calibrated against a physical apparatus.
+
+
+## Phase 0–1 status — 25 December 2026
+
+| Phase | Status |
+|---|---|
+| 0 — Foundations, literature and specification | Focused scoping/documentary gate passed; H1/H2 are now operationally testable, while numerical experiment thresholds remain a preregistration hold point. See docs/phase-0-literature-review.md. |
+| 1 — System definition and baseline | Mathematical specification, Python baseline, Lean build/axiom audit, and 16-test Python CI (3.11/3.12) passed; physical-engineering gate remains open. See docs/phase-1-system-specification.md and docs/phase-0-1-completion-record.md. |
+| 2–7 | Not started. |
+
+The first system is a low-voltage DC recirculating pump loop. Baseline equations are P_e=VI, P_h=Q delta-p, and P_loss=P_e-P_h. The candidate thermal observation model is dT_p/dt=theta_1 P_loss-theta_2(T_p-T_a), with theta_1=beta/C_th and theta_2=G_th/C_th. Temperature-only calibration fits these two effective coefficients; it does not generally identify C_th, G_th, and beta separately. P_loss is a quasi-steady non-hydraulic residual, not direct calorimetry. Monitoring telemetry is distinct from command/actuation and is defined with command availability over declared observation windows. The deterministic functional-availability model is not a probabilistic reliability model. A provisional candidate instrument architecture and BOM are documented in docs/phase-1-candidate-instrumentation-and-bom.md; the Setra Model 230 wet/wet DP candidate is technically screened in docs/pressure-transducer-candidate-review.md; a date-stamped PKR cost and availability screen is in docs/phase-0-cost-and-availability-screen.md. Supplier confirmation, supervisor review, physical assembly and calibration remain open. Synthetic tests are not physical validation.
+
+Install with python -m pip install -e ".[dev]" and run python -m pytest. The Lean project is in formalization/ and uses Lean 4.37.1 / Mathlib 4.37.1; run lake build there. See the Phase 0–1 completion record for verification limits.

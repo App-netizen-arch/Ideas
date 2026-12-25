@@ -18,7 +18,7 @@ A candidate component state is:
 - \(s_i(t)\): normalized service output, bounded between zero and one.
 - \(r_i(t)\): recovery progress or restoration state, with an explicit operational definition.
 
-These are candidate state variables. Their exact definitions, observability, and suitability must be approved in Phase 1. Monitoring availability and command authority may need separate variables if they behave differently.
+These are programme-level candidate variables, not a claim that all five are states in the Phase 1 pump model. Phase 1 instead uses measured dimensional quantities and the normalized service/availability measures in phase-1-system-specification.md. The glossary contains the explicit crosswalk: `e_i` is not consumed electrical power `P_e`; generic `c_i` is split into `c_m` and `c_a`; `s_i` maps to measured-flow service `S`; and `r_i` is deferred to the recovery phase.
 
 ## Phase 0 — Foundations and research gap
 
@@ -26,7 +26,7 @@ These are candidate state variables. Their exact definitions, observability, and
 2. Record each source's bibliographic information, publication date, method, assumptions, system scale, and relevant findings.
 3. Compare existing models by mechanisms represented, temporal resolution, dependency structure, uncertainty treatment, recovery modelling, and validation evidence.
 4. Identify a narrow research gap. Novelty must be established by comparison with literature, not by terminology alone.
-5. Define research questions and falsifiable hypotheses. Example candidate hypothesis: under specified dependency and threshold conditions, a paired disturbance produces greater cumulative service loss than either disturbance applied alone. This is to be tested, not presumed.
+5. Define testable hypotheses with predeclared outcomes and rejection rules. The Phase 0 register now specifies H1 (detectable voltage-to-flow response) and H2 (held-out adequacy of the one-node thermal model). Telemetry invariance is classified as a structural model property, and the compound-interaction index is a diagnostic rather than a directional hypothesis. Numerical tolerances and exact experimental settings must be preregistered before data are examined.
 6. Establish a notation, units, assumptions, and evidence register.
 
 **Phase 0 outputs:** literature review, gap statement, glossary, research questions, candidate hypotheses, scope and assumptions register.
@@ -36,7 +36,7 @@ These are candidate state variables. Their exact definitions, observability, and
 1. Draw the system boundary and identify components, inputs, outputs, storage, losses, controls, and environmental conditions.
 2. Define dimensional variables and normalized state variables separately.
 3. Write an energy balance appropriate to each component. A generic starting point is stored-energy rate equals energy input minus output and losses; the specific balance must follow the selected equipment.
-4. For a lumped thermal component, assess whether a relation of the form \(C_{th}\,dT/dt = Q_{in}-Q_{out}\) is adequate. Define thermal capacitance, heat flows, and assumptions before use.
+4. For a lumped thermal component, assess whether a relation of the form \(C_{th}\,dT/dt = Q_{in}-Q_{out}\) is adequate. For the candidate one-node model, fit the structurally identifiable ratios \(\theta_1=\beta/C_{th}\) and \(\theta_2=G_{th}/C_{th}\) directly from temperature trajectories; do not infer the three physical parameters independently without an external constraint. Define thermal capacitance, heat flows, and assumptions before use.
 5. Define pump/process service using measurable output, such as flow rate over a stated interval, rather than an unobserved abstract score.
 6. Define component operating limits using manufacturer specifications and safe test limits.
 7. Check all equations dimensionally and verify conservation and physically meaningful limiting cases.
@@ -142,3 +142,12 @@ where \(S(t)\) is a clearly defined normalized service measure. The units and in
 - [ ] Parameter sources or estimation methods are documented.
 - [ ] Mathematical proof is not confused with empirical validation.
 - [ ] The model can be falsified by stated observations.
+
+
+## Phase 0–1 implementation record (24 December 2026)
+
+The Phase 0 review, candidate gap, hypotheses, assumptions, and demonstrator comparison are in phase-0-literature-review.md and prototype-selection.md. The Phase 1 boundary, variables, SI units, equations, and limiting cases are in phase-1-system-specification.md.
+
+The initial baseline is a DC-powered recirculating pump. Electrical input, hydraulic output, power difference, and a candidate one-node thermal balance remain dimensionally distinct. Monitoring telemetry is separated from command/actuation.
+
+**Status:** Phase 0 research/documentary gate passed. Phase 1 mathematical specification complete. Hardware build, instrument calibration, and measured apparatus comparison remain open.

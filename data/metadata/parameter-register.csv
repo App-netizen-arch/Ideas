@@ -1,0 +1,30 @@
+parameter_id,symbol,description,unit,status,source_or_identification_method,notes
+P-001,V,DC pump-terminal voltage,V,to_measure,calibrated voltmeter or rated acquisition channel,Synchronize with current
+P-002,I,DC pump-terminal current,A,to_measure,calibrated ammeter or rated acquisition channel,Use DC formula only
+P-003,Q,Volumetric flow rate,m^3/s,to_measure,calibrated flow meter,SI internally
+P-004,dp_p,Corrected pump total-pressure rise,Pa,to_measure,calibrated differential-pressure sensor,Correct velocity/elevation if needed
+P-005,rho,Water density at reference temperature,kg/m^3,to_source,traceable property source or temperature correction,Constant-density approximation initially
+P-006,g,Gravitational acceleration,m/s^2,declared,9.80665,Declared calculation convention
+P-007,T_p,Pump/motor thermal-node temperature,K,to_measure,calibrated temperature sensor,Convert Celsius to kelvin
+P-008,T_a,Ambient temperature,K,to_measure,calibrated temperature sensor,Measure near apparatus
+P-009,C_th,Effective lumped thermal capacitance,J/K,requires_independent_measurement,independent thermal-mass/heat-capacity measurement or justified constraint,Not separately identifiable from temperature-only trajectories; do not fit with G_th and beta as three free parameters
+P-010,G_th,Effective thermal conductance,W/K,not_identifiable_from_temperature_only,derive as theta_2*C_th only if C_th is independently known,Temperature-only fit identifies G_th/C_th rather than G_th alone
+P-011,beta,Loss-power fraction entering thermal node,1,not_identifiable_from_temperature_only,derive as theta_1*C_th only if C_th is independently known,Constrain to [0,1]; temperature-only fit identifies beta/C_th rather than beta
+P-012,Q_req,Required flow for service,m^3/s,to_define,application-level service requirement,Not nameplate rating by default
+P-013,a_E,Normalized available electrical power,1,to_define,available source rating relative to declared reference,Not consumed power
+P-014,c_m,Windowed monitoring/telemetry availability ratio,1,to_measure,valid received scheduled samples divided by scheduled samples in declared window,Denominator zero means N/A; declare sample schedule lateness allowance and quality checks; not command authority
+P-015,c_a,Windowed command/actuation success ratio,1,to_measure,verified successful actuator commands divided by valid commands issued in declared window,Denominator zero means N/A; define actuator deadline and independent verification; N/A for manual logger-only baseline
+P-016,L,Straight pipe length,m,to_measure,physical measurement,Darcy-Weisbach model
+P-017,D,Pipe internal diameter,m,to_source_or_measure,manufacturer data or measured diameter,Not nominal diameter
+P-018,f,Darcy friction factor,1,to_identify_or_source,documented Reynolds/roughness method,Do not invent
+P-019,K_j,Minor-loss coefficient,1,to_source_or_identify,source or calibration,Record each fitting
+P-020,T_w,Bulk-water absolute temperature,K,to_measure,DS18B20 probe assembly and reference thermometer,Use to document rho(T_w) or justify constant-density assumption
+P-021,pump_model,Provisional pump model,1,candidate,TOPSFLO TL-B10-C12-0905 manufacturer page,Not a purchased or finally approved component
+P-022,pressure_transducer,Provisional differential-pressure sensor,1,candidate,Setra Model 230 MPN 2301010PD2F2DB (0-10 psid, 0.05-5.05 VDC),True wet/wet 17-4 PH/Viton; 350 psig max line pressure; output requires protected scaling for 3.3 V ADS1115; local quote and media compatibility pending
+P-023,daq_model,Provisional analog data-acquisition unit,1,candidate,ADS1115 16-bit I2C module with Pico 2; MCC USB-1608FS-Plus optional,ADS1115 low-cost baseline channel; Setra 5.05V maximum output needs designed divider/protection; MCC optional simultaneous-channel DAQ
+P-024,electrical_monitor,Provisional DC voltage/current/power monitor,1,candidate,Adafruit INA260 breakout product 4226,High-side non-isolated DC measurement; transient/protection review required
+P-025,flow_sensor,Provisional pulse flow sensor,1,candidate,YF-S201 exact vendor variant TBD,450 pulses/L nominal; calibrate gravimetrically; manufacturer/vendor accuracy differs
+P-026,temp_sensor,Provisional digital temperature sensor,1,candidate,Three DS18B20 probe assemblies (pump surface, ambient, bulk water),Verify authenticity; probe assembly/contact lag must be characterised
+P-027,digital_interface,Provisional digital sensor interface,1,candidate,Raspberry Pi Pico 2 running MicroPython,Use level translation for 5 V pulse output; record clock offsets
+P-028,theta_1,Effective heating coefficient beta/C_th,K/J,to_fit,fit directly from calibration temperature trajectories using measured P_loss and T_a,Check sensitivity-matrix rank/conditioning and uncertainty; not beta or C_th separately
+P-029,theta_2,Effective thermal decay coefficient G_th/C_th,1/s,to_fit,fit directly from transient calibration temperature trajectories,Check sensitivity-matrix rank/conditioning and uncertainty; equilibrium-only data identify theta_1/theta_2 rather than both separately

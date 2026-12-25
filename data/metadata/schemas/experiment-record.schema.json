@@ -1,0 +1,208 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "3C experiment record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "experiment_id",
+    "date_time_utc",
+    "prototype_version",
+    "software_commit",
+    "scenario_id",
+    "initial_conditions",
+    "parameters",
+    "instruments",
+    "time_base",
+    "validation_designation",
+    "deviations"
+  ],
+  "properties": {
+    "experiment_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "date_time_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "prototype_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "software_commit": {
+      "type": "string",
+      "minLength": 7
+    },
+    "scenario_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "initial_conditions": {
+      "type": "object"
+    },
+    "parameters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "symbol",
+          "value",
+          "unit",
+          "provenance"
+        ],
+        "properties": {
+          "symbol": {
+            "type": "string"
+          },
+          "value": {
+            "type": [
+              "number",
+              "string"
+            ]
+          },
+          "unit": {
+            "type": "string"
+          },
+          "provenance": {
+            "enum": [
+              "measured",
+              "datasheet",
+              "published_source",
+              "identified",
+              "assumed",
+              "synthetic"
+            ]
+          },
+          "source_reference": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "instruments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "instrument_id",
+          "measurand"
+        ],
+        "properties": {
+          "instrument_id": {
+            "type": "string"
+          },
+          "measurand": {
+            "type": "string"
+          },
+          "model": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "range": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "resolution": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "accuracy": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "calibration_reference": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "time_base": {
+      "type": "object",
+      "required": [
+        "clock_basis",
+        "sampling_interval_s"
+      ],
+      "properties": {
+        "clock_basis": {
+          "type": "string"
+        },
+        "sampling_interval_s": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "synchronization_method": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "solver": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "relative_tolerance": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "absolute_tolerance": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "validation_designation": {
+      "enum": [
+        "calibration",
+        "held_out_validation",
+        "verification_benchmark",
+        "exploratory",
+        "synthetic_test"
+      ]
+    },
+    "raw_data_location": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "processing_script": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "deviations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

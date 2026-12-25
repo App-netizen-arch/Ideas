@@ -4,7 +4,7 @@
 
 Implement the approved mathematical specification as a reproducible Python research model. Python is the only programming language for the computational research, numerical simulation, analysis, testing, and experiment automation in this repository.
 
-The package begins as a scaffold. No unapproved equations or placeholder outputs may be presented as scientific results.
+The package began as a scaffold and now contains the approved Phase 1 baseline modules. No unapproved equations or placeholder outputs may be presented as scientific results.
 
 ## Technology policy
 
@@ -159,3 +159,12 @@ Every experiment should record, at minimum:
 - [ ] Results can be regenerated from a clean environment.
 - [ ] Calibration and validation are distinguished.
 - [ ] No result is described as validated without corresponding evidence.
+
+
+## Phase 0–1 implementation record (25 December 2026)
+
+The package includes `energy.py`, `hydraulics.py`, `thermal.py`, `metrics.py`, and `units.py`. The thermal API uses the structurally identifiable observation coefficients `theta_1 = beta/C_th` [K/J] and `theta_2 = G_th/C_th` [1/s]; it does not estimate the three physical parameters independently from temperature-only observations. The test suite covers DC input/energy, pump head/power, Darcy–Weisbach loss, energy consistency, thermal equilibrium, numerical integration versus the closed-form solution, service/deficit bounds, invalid inputs, SI dimensions, and thermal parameter-scaling invariance.
+
+Data contracts and software boundaries are documented in `python-architecture-phase-0-1.md`, with the parameter register and JSON schemas in `data/metadata/`. No Phase 2 coupling or cascade model has been added.
+
+**Remote verification:** GitHub Actions run `51729162148` passed 16 tests on Python 3.11 and 16 tests on Python 3.12. The independently versioned executable-code revision is recorded in `docs/phase-0-1-completion-record.md`. These software checks do not constitute empirical calibration or physical validation.

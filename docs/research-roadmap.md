@@ -64,7 +64,7 @@ The three divisions agree on one bounded system, measurable outputs, terminology
 - Establish units and dimensional consistency for all variables.
 - Derive the simplest applicable energy-balance and thermal relations from established principles.
 - Define normalized availability and service variables without confusing them with dimensional physical quantities.
-- Define baseline component reliability and service relationships.
+- Define deterministic functional-availability and service relationships; distinguish observed availability ratios from probability-based reliability, which requires separate failure/lifetime data and a justified stochastic model.
 
 **Computational — Python**
 - Implement only the approved baseline equations.
@@ -274,4 +274,5 @@ All headline claims are traceable to equations, code, measurements, or cited evi
 - Each deliverable must have an owner, version, evidence location, and review status.
 - A change to a shared variable or equation must be reflected in the mathematical, Python, and physical documentation.
 - No global-risk prediction is permitted solely on the basis of the small laboratory model.
+- Phase 1 availability ratios are operational/window-based measures. They must not be described as component reliability probabilities or converted into system reliability without a supported stochastic model and dependence assumptions.
 - Phase completion is recorded in the decision log with links to evidence and tests.

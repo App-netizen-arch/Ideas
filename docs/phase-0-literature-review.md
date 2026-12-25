@@ -54,24 +54,39 @@ Define the paired response \(\Delta Q=\bar Q(V_L)-\bar Q(V_H)\), using matched r
 
 This is a pump-specific test, not a universal linear voltage–flow law. Pressure rise, electrical input, and pump temperature are secondary outcomes unless separately preregistered as primary endpoints.
 
-### H2 — Held-out adequacy of the one-node thermal model
+### H2 — Held-out adequacy of the one-node thermal model in identifiable coordinates
 
-For the declared operating range, a one-node model
+Write the candidate balance in temperature-observation coordinates:
 \[
-C_{\rm th}\dot T_p=\beta P_{\rm loss}-G_{\rm th}(T_p-T_a)
+\dot T_p=\theta_1P_{\rm loss}-\theta_2(T_p-T_a),
+\qquad
+\theta_1=\frac{\beta}{C_{\rm th}},
+\qquad
+\theta_2=\frac{G_{\rm th}}{C_{\rm th}}.
 \]
-predicts independent held-out pump-temperature trajectories within predeclared error tolerances after \(C_{\rm th}\), \(G_{\rm th}\), and \(\beta\) have been identified using calibration runs only.
+Temperature trajectories can identify at most these two combinations under sufficiently informative inputs and observations. They do **not** generally identify \(C_{\rm th}\), \(G_{\rm th}\), and \(\beta\) separately.
+
+H2 states that, over the declared operating range, the effective two-parameter model fitted on calibration runs predicts independent held-out pump-temperature trajectories within predeclared tolerances.
+
+**Calibration and identifiability requirements**
+
+- Fit \(\theta_1\ge0\) and \(\theta_2>0\) directly to calibration trajectories, using measured \(P_{\rm loss}(t)\) and \(T_a(t)\). Fit the ODE/trajectory rather than relying on noisy pointwise numerical derivatives where practicable.
+- Calibration data must include informative transients and input variation. A steady-state equilibrium alone generally identifies only the ratio \(\theta_1/\theta_2\), not both coefficients separately.
+- Before accepting separate estimates of \(\theta_1\) and \(\theta_2\), report the rank and conditioning of the model-sensitivity/information matrix with respect to the two coefficients. If it is rank deficient or practically ill-conditioned, report the identifiable combination(s) and classify H2 as inconclusive for the two-parameter fit.
+- Report uncertainty/covariance and parameter correlation for the fitted effective coefficients.
 
 Before examining held-out outcomes, declare:
 - an allowable held-out temperature RMSE, \(\epsilon_{\rm RMSE}\);
 - an allowable absolute mean temperature bias, \(\epsilon_{\rm bias}\);
-- how both tolerances are derived from the calibrated temperature-channel uncertainty, the intended use of the model, and the available margin to the approved temperature limit.
+- how both tolerances are derived from temperature-channel uncertainty, intended model use, and available margin to the declared temperature limit.
 
-- **Support rule:** both \({\rm RMSE}_{\rm holdout}\le\epsilon_{\rm RMSE}\) and \(|\overline{T_{\rm pred}-T_{\rm meas}}|\le\epsilon_{\rm bias}\).
-- **Rejection rule:** either metric exceeds its preregistered tolerance on a valid, sufficiently informative held-out dataset.
-- **Inconclusive:** the tolerances were not fixed in advance, the held-out dataset is inadequate, or parameter identifiability prevents a meaningful test.
+- **Support rule:** the two effective coefficients are practically identifiable on calibration data, and both \({\rm RMSE}_{\rm holdout}\le\epsilon_{\rm RMSE}\) and \(|\overline{T_{\rm pred}-T_{\rm meas}}|\le\epsilon_{\rm bias}\).
+- **Rejection rule:** on a valid, sufficiently informative held-out dataset, either predictive-error metric exceeds its preregistered tolerance.
+- **Inconclusive:** sensitivity rank/conditioning is inadequate, parameter uncertainty is unbounded or excessive, the held-out dataset is insufficient, or tolerances were not fixed in advance.
 
-Calibration and held-out runs must be independent. A good analytical solution or a successful Python test is not evidence that the physical thermal model passes H2.
+Do not report the three physical quantities \(C_{\rm th}\), \(G_{\rm th}\), and \(\beta\) as separately calibrated from these temperature trajectories. If \(C_{\rm th}\) is independently measured or fixed by a defensible independent constraint, then \(G_{\rm th}=\theta_2C_{\rm th}\) and \(\beta=\theta_1C_{\rm th}\) may be derived, with the physical bound \(0\le\beta\le1\) checked. Otherwise retain the two effective coefficients as the fitted model parameters.
+
+Calibration and held-out runs must be independent. An analytical benchmark or successful Python test is not evidence that the physical thermal model passes H2.
 
 ### M1 — Monitor-only telemetry invariance (structural model property, not an empirical hypothesis)
 

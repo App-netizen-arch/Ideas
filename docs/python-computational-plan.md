@@ -4,7 +4,7 @@
 
 Implement the approved mathematical specification as a reproducible Python research model. Python is the only programming language for the computational research, numerical simulation, analysis, testing, and experiment automation in this repository.
 
-The package begins as a scaffold. No unapproved equations or placeholder outputs may be presented as scientific results.
+The package began as a scaffold and now contains the approved Phase 1 baseline modules. No unapproved equations or placeholder outputs may be presented as scientific results.
 
 ## Technology policy
 

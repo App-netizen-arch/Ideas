@@ -122,17 +122,17 @@ No numerical safety envelope, hardware approval, assembly, or energising until e
 ### D-017 — Independent review corrections: hypotheses, notation, and availability
 
 - **Date:** 2026-12-25
-- **Review basis:** Independent mathematical–physics review of PR #1, including the current review branch rather than the older \`main\` scaffold.
-- **Decision:** Replace the earlier non-falsifiable H1–H4 wording with two empirical hypotheses and two separately classified items. H1 tests a detectable steady-flow response to two preregistered DC voltage setpoints, with an equivalence interval and explicit rejection/inconclusive rules. H2 tests held-out predictive adequacy of the one-node thermal model, using calibration-only parameter fitting and preregistered RMSE/bias tolerances. The telemetry-only invariance is M1, a structural model property. The compound interaction \(I_{AB}\) is D1, a diagnostic whose value and uncertainty are reported without assuming a sign.
-- **Additional corrections:** Add a general-to-Phase-1 notation crosswalk; define \(c_m\) and \(c_a\) as finite-window observed functional-availability ratios with explicit denominator-zero handling; mark \(c_a\) N/A for the manual logger-only baseline; distinguish deterministic functional availability from probability-based reliability.
+- **Review basis:** Independent mathematical–physics review of PR #1, including the current review branch rather than the older `main` scaffold.
+- **Decision:** Replace the earlier non-falsifiable H1–H4 wording with two empirical hypotheses and two separately classified items. H1 tests a detectable steady-flow response to two preregistered DC voltage setpoints, with an equivalence interval and explicit rejection/inconclusive rules. H2 tests held-out predictive adequacy of the one-node thermal model, using calibration-only parameter fitting and preregistered RMSE/bias tolerances. The telemetry-only invariance is M1, a structural model property. The compound interaction `I_{AB}` is D1, a diagnostic whose value and uncertainty are reported without assuming a sign.
+- **Additional corrections:** Add a general-to-Phase-1 notation crosswalk; define `c_m` and `c_a` as finite-window observed functional-availability ratios with explicit denominator-zero handling; mark `c_a` N/A for the manual logger-only baseline; distinguish deterministic functional availability from probability-based reliability.
 - **Rationale:** These corrections resolve the documented review findings without inventing physical measurements, changing the Phase 1 governing equations, or claiming a validated coupled theory.
-- **Affected files:** \`docs/phase-0-literature-review.md\`, \`docs/glossary.md\`, \`docs/mathematical-physics-plan.md\`, \`docs/phase-1-system-specification.md\`, \`docs/research-roadmap.md\`, \`docs/phase-0-1-completion-record.md\`, \`data/metadata/parameter-register.csv\`, and \`README.md\`.
+- **Affected files:** `docs/phase-0-literature-review.md`, `docs/glossary.md`, `docs/mathematical-physics-plan.md`, `docs/phase-1-system-specification.md`, `docs/research-roadmap.md`, `docs/phase-0-1-completion-record.md`, `data/metadata/parameter-register.csv`, and `README.md`.
 - **Status:** Applied to the review branch; numerical experiment thresholds remain a preregistration hold point.
 
 ### D-018 — Current-head CI evidence before documentation review corrections
 
 - **Date:** 2026-12-25
-- **Revision:** \`bd9511031f77db63a91f31fa9e4f56cf0edb306c\`.
-- **Python:** Actions run \`51551285799\`; Python 3.11 and 3.12 jobs succeeded, with 15 tests in each environment.
-- **Lean:** Actions run \`51551285785\`; Lean 4.37.1 build and the 17-declaration axiom audit succeeded.
+- **Revision:** `bd9511031f77db63a91f31fa9e4f56cf0edb306c`.
+- **Python:** Actions run `51551285799`; Python 3.11 and 3.12 jobs succeeded, with 15 tests in each environment.
+- **Lean:** Actions run `51551285785`; Lean 4.37.1 build and the 17-declaration axiom audit succeeded.
 - **Qualification:** These checks are for the code revision above. The subsequent corrections in D-017 are documentation and metadata edits; their resulting commit and workflow state must be checked separately before the PR is considered ready to merge.

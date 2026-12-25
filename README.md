@@ -2,7 +2,7 @@
 
 **Working title:** Coupled Energy–CCIS Risk (3C Cascading Risk)  
 **Repository:** https://github.com/App-netizen-arch/Ideas  
-**Status:** Research foundations and project scaffolding  
+**Status:** Phase 0–1 mathematical/software baseline implemented; coupled 3C model and physical validation pending  
 **Primary implementation language:** Python
 
 ## Research purpose

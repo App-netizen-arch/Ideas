@@ -136,3 +136,13 @@ No numerical safety envelope, hardware approval, assembly, or energising until e
 - **Python:** Actions run `51551285799`; Python 3.11 and 3.12 jobs succeeded, with 15 tests in each environment.
 - **Lean:** Actions run `51551285785`; Lean 4.37.1 build and the 17-declaration axiom audit succeeded.
 - **Qualification:** These checks are for the code revision above. The subsequent corrections in D-017 are documentation and metadata edits; their resulting commit and workflow state must be checked separately before the PR is considered ready to merge.
+
+
+### D-019 — Thermal parameter structural identifiability correction
+
+- **Date:** 2026-12-25
+- **Review finding:** Temperature-only trajectories for \(C_{\rm th}\dot T_p=\beta P_{\rm loss}-G_{\rm th}(T_p-T_a)\) identify the combinations \(\theta_1=\beta/C_{\rm th}\) and \(\theta_2=G_{\rm th}/C_{\rm th}\), not the three physical parameters separately in general.
+- **Decision:** Use \(\dot T_p=\theta_1P_{\rm loss}-\theta_2(T_p-T_a)\) as the calibrated observation model. Fit the two effective coefficients directly. Retain \(C_{\rm th}\), \(G_{\rm th}\), and \(\beta\) as physical interpretation parameters; derive individual values only if an independent measurement/constraint (for example, \(C_{\rm th}\)) is available.
+- **Practical identifiability:** Require transient calibration data, sufficient input variation, and a rank/conditioning plus uncertainty report for the two-parameter sensitivity/information matrix. Equilibrium-only observations generally identify only \(\theta_1/\theta_2\).
+- **Affected mathematical/software files:** \`docs/phase-0-literature-review.md\`, \`docs/phase-1-system-specification.md\`, \`docs/glossary.md\`, \`docs/mathematical-physics-plan.md\`, \`docs/python-architecture-phase-0-1.md\`, \`data/metadata/parameter-register.csv\`, \`src/threec/thermal.py\`, \`src/threec/units.py\`, \`tests/test_phase01.py\`, \`formalization/ThreeC.lean\`, \`formalization/AxiomAudit.lean\`, and \`.github/workflows/lean.yml\`.
+- **Status:** Applied to the mathematical–physics specification and code; final CI verification pending.

@@ -75,7 +75,7 @@ Recommended setup:
 2. Install the project in editable mode with **python -m pip install -e ".[dev]"**.
 3. Run the test suite with **python -m pytest**.
 
-The initial package is deliberately a scaffold. The scientific equations and simulation behaviour will be added only after their definitions and assumptions are approved in the relevant research phases.
+The Python package began as a scaffold and now implements the approved Phase 1 electrical, hydraulic, thermal, service, and dimensional baselines. It does not yet implement Phase 2 cross-domain coupling, dependency networks, or cascading dynamics; those will be added only after their mathematical definitions and assumptions are approved.
 
 ## Repository layout
 

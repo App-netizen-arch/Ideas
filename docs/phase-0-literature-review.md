@@ -37,20 +37,64 @@ A narrower candidate contribution is:
 
 This is a **candidate applied-method contribution**, not a demonstrated first-of-its-kind result. A broader search of engineering databases, theses, and laboratory-demonstrator studies is required before publication-level novelty claims.
 
-## 4. Falsifiable hypotheses
+## 4. Testable hypotheses, structural invariant, and interaction diagnostic
 
-- **H1 — Energy/service response:** For a selected pump and fixed loop, a supply change within component ratings changes electrical input and may change flow/head. The response is measured or sourced from that exact pump; no universal linear relation is assumed.
-- **H2 — Thermal response:** Over a declared safe range where a lumped model is adequate, measured pump/motor temperature can be compared with a first-order heat-balance model. Parameters are identified from calibration data, not invented.
-- **H3 — Observability distinction:** Loss of monitor-only telemetry, with no command action depending on it, is not itself physical pump-service failure.
-- **H4 — Compound interaction:** Under matched initial conditions and common comparison windows, the interaction in cumulative service deficit may be positive, zero, or negative. Its sign is a result, not an assumption.
+The first two statements below are empirical hypotheses. Their numerical effect and error tolerances must be fixed in a dated experiment preregistration **before** the corresponding data are collected or the held-out results are inspected. The thresholds depend on the finally selected instruments, their uncertainty, and the declared service/temperature requirements; they must not be chosen after seeing the results.
 
-For disturbances A and B define:
+### H1 — Detectable voltage-to-flow response
 
+For the selected DC pump and fixed loop configuration, two distinct terminal-voltage setpoints \(V_L\) and \(V_H\), both inside the verified operating envelope, produce a practically detectable difference in steady-state volumetric flow.
+
+Define the paired response \(\Delta Q=\bar Q(V_L)-\bar Q(V_H)\), using matched run blocks, a declared steady-state window, randomized setpoint order where practicable, and repeated independent runs. Before acquisition, declare a minimum practically relevant flow difference \(\delta_Q>0\), justified from the service requirement \(Q_{\rm req}\) and the combined measurement uncertainty.
+
+- **Support rule:** the 95% confidence interval for \(\Delta Q\) lies wholly outside the equivalence interval \([-\delta_Q,+\delta_Q]\).
+- **Rejection rule:** the 95% confidence interval lies wholly inside that equivalence interval, indicating practical equivalence at the declared resolution.
+- **Inconclusive:** the interval overlaps an equivalence boundary, the run-quality criteria fail, or the study lacks sufficient precision.
+
+This is a pump-specific test, not a universal linear voltage–flow law. Pressure rise, electrical input, and pump temperature are secondary outcomes unless separately preregistered as primary endpoints.
+
+### H2 — Held-out adequacy of the one-node thermal model
+
+For the declared operating range, a one-node model
+\[
+C_{\rm th}\dot T_p=\beta P_{\rm loss}-G_{\rm th}(T_p-T_a)
+\]
+predicts independent held-out pump-temperature trajectories within predeclared error tolerances after \(C_{\rm th}\), \(G_{\rm th}\), and \(\beta\) have been identified using calibration runs only.
+
+Before examining held-out outcomes, declare:
+- an allowable held-out temperature RMSE, \(\epsilon_{\rm RMSE}\);
+- an allowable absolute mean temperature bias, \(\epsilon_{\rm bias}\);
+- how both tolerances are derived from the calibrated temperature-channel uncertainty, the intended use of the model, and the available margin to the approved temperature limit.
+
+- **Support rule:** both \({\rm RMSE}_{\rm holdout}\le\epsilon_{\rm RMSE}\) and \(|\overline{T_{\rm pred}-T_{\rm meas}}|\le\epsilon_{\rm bias}\).
+- **Rejection rule:** either metric exceeds its preregistered tolerance on a valid, sufficiently informative held-out dataset.
+- **Inconclusive:** the tolerances were not fixed in advance, the held-out dataset is inadequate, or parameter identifiability prevents a meaningful test.
+
+Calibration and held-out runs must be independent. A good analytical solution or a successful Python test is not evidence that the physical thermal model passes H2.
+
+### M1 — Monitor-only telemetry invariance (structural model property, not an empirical hypothesis)
+
+If no pump command or actuation decision depends on telemetry, removing monitor-only telemetry does not enter the physical service equation. In the Phase 1 baseline, \(S=\min(Q/Q_{\rm req},1)\) contains no monitoring-availability variable. This is a structural property of the declared model and operating architecture, not an independent empirical hypothesis. The Lean theorem verifies only the encoded functional independence; it does not establish that a future physical controller is independent of telemetry.
+
+If a later design makes actuation depend on telemetry, this invariant must be revisited and command-path availability must be modelled explicitly.
+
+### D1 — Compound-interaction diagnostic (not a directional hypothesis)
+
+For disturbances \(A\) and \(B\), retain the diagnostic
 \[
 I_{AB}=L_{AB}-L_A-L_B+L_0,
 \]
+where all four cumulative service deficits use matched initial conditions and the same comparison window. \(I_{AB}\) is an estimated diagnostic quantity; its sign is an experimental result, not a hypothesis that can be supported by any possible sign.
 
-where each L is cumulative service deficit over the same window. A positive value means the joint deficit exceeds the additive prediction from individual effects. It does not by itself prove a network cascade. A cascade also requires a documented sequence of dependent degradation along a dependency path.
+- \(I_{AB}>0\): joint deficit exceeds the additive reference.
+- \(I_{AB}<0\): joint deficit is below the additive reference.
+- \(I_{AB}=0\): additive reference, subject to measurement and estimation uncertainty.
+
+Report an uncertainty interval for \(I_{AB}\). Do not claim non-additivity when that interval is compatible with zero. This interaction measure alone does not establish a network cascade; a cascade also requires a documented sequence of dependent degradation along a dependency path.
+
+### Experimental preregistration hold point
+
+The structure and rejection logic for H1 and H2 are now specified. Their numerical thresholds, exact setpoints, run counts, operating windows, exclusions, and uncertainty procedure must be frozen in a dated protocol after the final measurement system and safe operating envelope are approved, but before outcome data are examined.
 
 ## 5. Assumptions register
 

@@ -201,21 +201,18 @@ theorem thermal_rate_in_identifiable_parameter_form
         lossPower temperature ambient := by
   unfold thermalRate identifiableThermalRate thermalTheta1 thermalTheta2
   field_simp [hC]
-  ring
 
 theorem thermal_theta1_invariant_under_common_scaling
     (C beta scale : ℝ) (hC : C ≠ 0) (hScale : scale ≠ 0) :
     thermalTheta1 (scale * C) (scale * beta) = thermalTheta1 C beta := by
   unfold thermalTheta1
   field_simp [hC, hScale]
-  ring
 
 theorem thermal_theta2_invariant_under_common_scaling
     (C G scale : ℝ) (hC : C ≠ 0) (hScale : scale ≠ 0) :
     thermalTheta2 (scale * C) (scale * G) = thermalTheta2 C G := by
   unfold thermalTheta2
   field_simp [hC, hScale]
-  ring
 
 
 theorem thermal_rate_invariant_under_common_scaling

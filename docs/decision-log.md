@@ -156,3 +156,13 @@ No numerical safety envelope, hardware approval, assembly, or energising until e
 - **Lean Actions:** run \`51729162142\`; Lean 4.37.1 \`lake build --wfail\` passed and all 23 project theorem declarations were audited. Nine declare no axioms; fourteen use only \`propext\`, \`Classical.choice\`, and \`Quot.sound\`. No \`sorry\` or \`admit\` placeholders were accepted.
 - **Decision:** mark the structural thermal reparameterization and its Python/Lean implementation verified at the stated revision. H2 must still be tested against informative experimental data; software tests do not validate the thermal approximation empirically.
 - **Status:** CI verified for the mathematical–physics code revision. PR #1 remains open and unmerged.
+
+
+### D-021 — Align calibration plan and project-status documentation after thermal reparameterization
+
+- **Date:** 2026-12-25
+- **Decision:** Update the engineering calibration plan to fit theta_1 = beta/C_th and theta_2 = G_th/C_th directly. Require informative transients, sufficient input variation, trajectory fitting, sensitivity/information-matrix rank and conditioning, uncertainty reporting, and independent held-out runs. Do not separately estimate C_th, G_th, and beta from temperature-only data. Derive individual physical values only when an independent constraint is available.
+- **Additional documentation correction:** Align the README and computational plan with the implemented Phase 1 baseline and the verified 16-test Python suite; clearly distinguish the implemented component-level baseline from the not-yet-implemented coupled/cascade model.
+- **Affected files:** docs/phase-1-prototype-engineering-specification.md, README.md, and docs/python-computational-plan.md.
+- **Verification boundary:** These are documentation updates. The executable Python/Lean source remains the version verified at ad805142ddc013a6f78a40e0d810db44f2700d75; GitHub Actions runs 51729162148 and 51729162142 passed. The PR follow-up run at 9bc12e59b870afe7b985208955c12accd27bba92 also completed successfully.
+- **Status:** Applied to the Phase 0–1 review branch. PR #1 remains open and unmerged.

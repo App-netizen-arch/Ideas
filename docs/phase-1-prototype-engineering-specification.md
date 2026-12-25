@@ -62,7 +62,18 @@ P_e = V I; P_h = Q Δp_p; P_loss = P_e − P_h; S = min(Q/Q_req, 1).
 Do not clip negative losses or efficiencies above one; investigate boundary, sign, calibration, timing, and uncertainty.
 
 ## 6. Thermal parameter identification
-Estimate C_th, G_th, and beta only if calibration data make them identifiable. Report intervals/covariance, residual structure, sensitivity to initial guesses, and alternative model fit. Keep separate runs for held-out validation. If parameters cannot be identified separately, report identifiable combinations or reject the one-node model.
+Fit the temperature-observation coefficients
+\[
+\theta_1=\beta/C_{\rm th}\quad[\mathrm{K/J}],\qquad
+\theta_2=G_{\rm th}/C_{\rm th}\quad[\mathrm{s^{-1}}]
+\]
+directly from calibration temperature trajectories using measured \(P_{\rm loss}(t)\) and \(T_a(t)\). Do not fit \(C_{\rm th}\), \(G_{\rm th}\), and \(\beta\) as three independent free parameters to temperature-only data.
+
+- Use informative transient runs and sufficiently varied loss-power/ambient inputs. A steady-state equilibrium alone generally identifies only \(\theta_1/\theta_2\), not both coefficients separately.
+- Fit the integrated ODE/temperature trajectories rather than noisy pointwise numerical derivatives where practicable.
+- Report the sensitivity/information-matrix rank and conditioning, parameter intervals/covariance/correlation, residual structure, sensitivity to initial guesses, and alternative-model fit.
+- Keep independent runs for held-out validation. H2 is inconclusive for a two-parameter fit if practical identifiability is inadequate or the held-out data are insufficient.
+- Retain \(C_{\rm th}\), \(G_{\rm th}\), and \(\beta\) as unresolved physical quantities unless one independent scalar constraint is measured or justified. If \(C_{\rm th}\) is independently known, derive \(G_{\rm th}=\theta_2C_{\rm th}\) and \(\beta=\theta_1C_{\rm th}\), and verify \(0\le\beta\le1\). Otherwise report only \(\theta_1,\theta_2\).
 
 ## 7. Data and uncertainty
 Preserve raw data unchanged in CSV or another documented open format. Each row includes UTC timestamp, run ID, channel, value, SI unit, instrument ID, calibration reference, and quality flag. Store metadata using repository schemas. Report uncertainty for derived powers and efficiency, accounting for correlated measurements where relevant.
